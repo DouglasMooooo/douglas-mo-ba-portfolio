@@ -24,7 +24,7 @@ git init
 git add .
 git commit -m "Build Douglas Mo business analyst portfolio"
 git branch -M main
-git remote add origin https://github.com/your-github-username/your-repository-name.git
+git remote add origin https://github.com/DouglasMooooo/douglas-mo-ba-portfolio.git
 git push -u origin main
 ```
 
@@ -40,7 +40,7 @@ If the folder is already a Git repository, skip `git init`. Replace the example 
 6. No environment variables are required.
 7. Select **Deploy**.
 
-Vercel will provide a production URL similar to `https://your-project.vercel.app`.
+Production URL: `https://douglas-mo-ba-portfolio.vercel.app`.
 
 ## 4. How automatic deployment works
 
@@ -56,7 +56,7 @@ This is the project's basic CI/CD workflow: GitHub manages version control and r
 
 After the first deployment:
 
-1. Replace `https://your-vercel-url.vercel.app` in `README.md`.
+1. Confirm `https://douglas-mo-ba-portfolio.vercel.app` is recorded in `README.md`.
 2. Replace the Contact page's portfolio placeholder and all email, LinkedIn, and GitHub placeholders.
 3. Commit and push the updates so Vercel publishes them automatically.
 
@@ -72,7 +72,7 @@ After the first deployment:
 Add the URL near the contact details:
 
 ```text
-Portfolio: https://your-project.vercel.app
+Portfolio: https://douglas-mo-ba-portfolio.vercel.app
 ```
 
 Also add the portfolio project bullet from `README.md` under Projects or Professional Development.

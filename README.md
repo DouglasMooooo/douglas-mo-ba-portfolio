@@ -71,7 +71,7 @@ Connecting the GitHub repository to Vercel creates a simple deployment pipeline.
 
 Add this line near the contact details:
 
-> Portfolio: https://your-vercel-url.vercel.app
+> Portfolio: https://douglas-mo-ba-portfolio.vercel.app
 
 Suggested project bullet:
 
