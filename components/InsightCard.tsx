@@ -1,0 +1,2 @@
+import { LightBulbIcon } from "@heroicons/react/24/outline";
+export default function InsightCard({ title, text }: { title: string; text: string }) { return <article className="rounded-2xl border border-blue-100 bg-blue-50 p-5"><LightBulbIcon className="h-6 w-6 text-blue-700" /><h3 className="mt-4 font-bold text-blue-950">{title}</h3><p className="mt-2 text-sm leading-6 text-blue-900/75">{text}</p></article>; }
