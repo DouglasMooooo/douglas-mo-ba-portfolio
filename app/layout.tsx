@@ -11,13 +11,13 @@ const manrope = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-manrop
 export const metadata: Metadata = {
   metadataBase: new URL("https://douglas-mo-ba-portfolio.vercel.app"),
   title: { default: "Douglas Mo | Business Analyst", template: "%s | Douglas Mo" },
-  description: "Business Analyst connecting operations, finance and data through requirements, controlled workflows and decision-ready reporting.",
+  description: "Business Analyst connecting operations, finance and data through workflow improvement, reliable information, requirements and decision-ready reporting.",
   openGraph: {
     type: "website",
     locale: "en_AU",
     siteName: "Douglas Mo · Business Analyst",
     title: "Douglas Mo | Business Analyst",
-    description: "Connecting operations, finance and data through requirements, controlled workflows and decision-ready reporting.",
+    description: "Connecting operations, finance and data through workflow improvement, reliable information and decision-ready reporting.",
     url: "https://douglas-mo-ba-portfolio.vercel.app",
     images: [{ url: "/douglas-mo-portfolio-og.png", width: 1728, height: 909, alt: "Douglas Mo — Business Analyst connecting operations, finance and data" }],
   },

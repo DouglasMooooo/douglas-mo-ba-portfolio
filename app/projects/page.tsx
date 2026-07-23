@@ -4,7 +4,7 @@ import { projects } from "@/data/projects";
 
 export const metadata = {
   title: "Business Analysis Case Studies",
-  description: "Five business analysis case studies covering warehouse systems, commercial reporting, retail replenishment, inventory reporting and finance decision controls.",
+  description: "Four business analysis case studies covering warehouse operating systems, commercial decision support, retail replenishment and finance governance.",
 };
 
 export default function ProjectsPage() {

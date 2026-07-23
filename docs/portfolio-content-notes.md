@@ -13,11 +13,10 @@ The narrative order is business problem, individual contribution, evidence, prop
 - Use **Expected impact**, **Projected**, **Estimated** or **Prototype outcome** when evidence is not available.
 - Do not claim completed stakeholder interviews, formal sign-off, production UAT, user counts, savings or performance percentages without source material.
 - Label public case-study data as synthetic, anonymised or reformatted.
-- Use “reporting prototype” unless a genuine Power BI file or screenshot is supplied.
+- Use **reporting prototype** unless a genuine Power BI file or screenshot is supplied.
 
 ## Materials to add when available
 
-- Current resume PDF
 - Genuine Power BI screenshots or PBIX file
 - Approved process map
 - Requirements and UAT examples

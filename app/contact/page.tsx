@@ -14,7 +14,7 @@ const links = [
   {label:"LinkedIn",value:"linkedin.com/in/douglas-mo-67344531b",href:"https://www.linkedin.com/in/douglas-mo-67344531b/"},
   {label:"GitHub",value:"github.com/DouglasMooooo",href:"https://github.com/DouglasMooooo"},
   {label:"Flagship WMS case",value:"Lightweight WMS & Aftersales Inventory Control",href:"/projects/excel-warehouse-control"},
-  {label:"All case studies",value:"Five business analysis projects",href:"/projects"},
+  {label:"All case studies",value:"Four end-to-end business analysis projects",href:"/projects"},
 ];
 
 export default function ContactPage() {

@@ -1,4 +1,10 @@
-import CaseStudyPage from "@/components/CaseStudyPage";
-import { warehouseCase } from "@/data/warehouseData";
-export const metadata={title:"Warehouse Inventory Reporting",description:"Business analysis case study focused on inventory visibility, KPI definitions, reconciliation and a warehouse reporting prototype."};
-export default function Page(){return <CaseStudyPage study={warehouseCase}/>}
+import { permanentRedirect } from "next/navigation";
+
+export const metadata = {
+  title: "Warehouse Analytics & Management Reporting",
+  description: "This reporting case is now integrated into the flagship Lightweight WMS & Aftersales Inventory Control case study.",
+};
+
+export default function Page() {
+  permanentRedirect("/projects/excel-warehouse-control#reporting");
+}

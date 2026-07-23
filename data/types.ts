@@ -11,6 +11,12 @@ export interface DashboardContext {
   audience: string;
   decision: string;
 }
+export interface OperatingModel {
+  title: string;
+  description: string;
+  steps: string[];
+  controls: { title: string; text: string }[];
+}
 export interface CaseStudy {
   title: string; domain: string; summary: string; context: string; problem: string; objective: string;
   role: string; projectType: string; dataStatus: string; tools: string[]; deliverables: string[];
@@ -22,4 +28,5 @@ export interface CaseStudy {
   asIs: string[]; toBe: string[]; requirements: RequirementGroup[]; stories: Story[];
   insights: { title: string; text: string }[]; recommendations: { title: string; text: string; impact?: string }[];
   impact: string[]; skills: string[]; ethicalAI?: { title: string; text: string }[];
+  operatingModel?: OperatingModel;
 }
