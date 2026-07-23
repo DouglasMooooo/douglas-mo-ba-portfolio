@@ -1,18 +1,54 @@
 import Link from "next/link";
-import { ArrowRightIcon, ChartBarIcon, CircleStackIcon, DocumentCheckIcon, PresentationChartLineIcon } from "@heroicons/react/24/outline";
-import SkillCard from "@/components/SkillCard";
-import SectionHeader from "@/components/SectionHeader";
+import { ArrowRightIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
+import ContactCTA from "@/components/ContactCTA";
+import ResumeCTA from "@/components/ResumeCTA";
+
+export const metadata = {
+  title: "Business Analyst connecting operations, finance and data",
+  description: "Douglas Mo connects operational processes, financial controls and data to create clear requirements, controlled workflows and decision-ready reporting.",
+};
+
+const highlights = [
+  ["Cross-functional perspective", "Accounting, commercial operations, warehouse processes and business analytics"],
+  ["Operational focus", "Inventory control, aftersales, replenishment, reporting and exception management"],
+  ["Five case studies", "System design, commercial analysis, retail operations, reporting and finance controls"],
+  ["End-to-end BA capability", "Requirements, process mapping, business rules, SQL, reporting and planned UAT"],
+  ["Location", "Sydney-based; mobility and role availability can be discussed"],
+];
 
 const capabilities = [
-  {icon:DocumentCheckIcon,title:"Business Analysis",items:["Problem framing","Requirements documentation","Stakeholder analysis"]},
-  {icon:CircleStackIcon,title:"Data Analytics",items:["SQL analysis","KPI calculation","Data quality checks"]},
-  {icon:ChartBarIcon,title:"Process Improvement",items:["As-Is / To-Be mapping","Gap analysis","Operational recommendations"]},
-  {icon:PresentationChartLineIcon,title:"Reporting & Insights",items:["Power BI-style dashboards","KPI cards","Executive summaries"]},
+  ["Requirements and systems thinking", "I turn operational gaps into scoped requirements, business rules, user stories and test scenarios."],
+  ["Process and control design", "I connect the current workflow, ownership, exceptions and controls before proposing technology."],
+  ["Data and reporting", "I use SQL, KPI definitions and reporting prototypes to make decisions and data-quality issues visible."],
+  ["Finance and operations context", "My accounting and operational background helps me recognise reconciliation, status and control problems."],
 ];
 
 export default function Home() {
   return <>
-    <section className="hero-bright relative overflow-hidden text-white"><div className="absolute -right-24 -top-24 h-96 w-96 rounded-full border-[70px] border-white/10" /><div className="container-shell relative py-20 sm:py-28 lg:py-32"><div className="grid items-end gap-12 lg:grid-cols-[1.5fr_0.8fr]"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-100">Douglas Mo · Sydney, Australia</p><h1 className="mt-5 max-w-4xl font-[var(--font-manrope)] text-5xl font-extrabold tracking-tight sm:text-7xl">Business Analyst <span className="text-cyan-100">Portfolio</span></h1><p className="mt-6 max-w-2xl text-xl font-semibold leading-8 text-white">Operations, finance, supply chain, and data-driven process improvement.</p><p className="mt-5 max-w-3xl leading-7 text-blue-50/90">Hi, I’m Douglas Mo, a Master of Business Analytics graduate based in Sydney, Australia. This portfolio demonstrates how I approach business problems through process analysis, SQL, dashboard design, requirements documentation, Jira-style delivery, and practical recommendations.</p><div className="mt-9 flex flex-wrap gap-3"><Link href="/projects" className="button-primary bg-white text-blue-700 hover:bg-blue-50">View Projects <ArrowRightIcon className="ml-2 h-4 w-4" /></Link><Link href="/toolkit" className="button-secondary border-white/50 bg-white/10 text-white hover:border-white hover:text-white">Explore BA Toolkit</Link><Link href="/contact" className="px-5 py-3 text-sm font-bold text-blue-50 hover:text-white">Contact</Link></div></div><div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/20 bg-white/15 shadow-2xl"><div className="bg-white/10 p-5"><p className="font-[var(--font-manrope)] text-3xl font-extrabold text-white">5</p><p className="mt-1 text-xs text-blue-100">End-to-end case studies</p></div><div className="bg-white/10 p-5"><p className="font-[var(--font-manrope)] text-3xl font-extrabold text-white">21</p><p className="mt-1 text-xs text-blue-100">SQL examples</p></div><div className="bg-white/10 p-5"><p className="font-[var(--font-manrope)] text-3xl font-extrabold text-white">20</p><p className="mt-1 text-xs text-blue-100">Executive KPIs</p></div><div className="bg-white/10 p-5"><p className="font-[var(--font-manrope)] text-3xl font-extrabold text-white">100%</p><p className="mt-1 text-xs text-blue-100">Portfolio-safe data</p></div></div></div></div></section>
-    <section className="section-space"><div className="container-shell"><SectionHeader eyebrow="Capability snapshot" title="Business thinking, backed by analytical proof" description="A practical toolkit for moving from an ambiguous problem to requirements, analysis, delivery, and measurable action." /><div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{capabilities.map(c=><SkillCard key={c.title} {...c} />)}</div></div></section>
+    <section className="case-hero text-white"><div className="container-shell py-16 sm:py-24">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">Douglas Mo · Business Analyst · Sydney</p>
+      <h1 className="mt-5 max-w-5xl font-[var(--font-manrope)] text-5xl font-bold tracking-tight sm:text-7xl">Business Analyst connecting operations, finance and data.</h1>
+      <p className="mt-6 max-w-3xl text-xl leading-8 text-slate-200">I translate fragmented processes and operational data into clear requirements, controlled workflows and decision-ready reporting.</p>
+      <div className="mt-9 flex flex-wrap gap-3"><Link href="/projects/excel-warehouse-control" className="button-primary bg-white text-ink hover:bg-slate-100">View flagship WMS case <ArrowRightIcon className="ml-2 h-4 w-4" /></Link><ResumeCTA inverse /></div>
+      <div className="mt-6 flex gap-6 text-sm font-semibold"><Link href="/projects" className="text-slate-300 hover:text-white">View all projects</Link><Link href="/contact" className="text-slate-300 hover:text-white">Contact me</Link></div>
+    </div></section>
+
+    <section className="border-b border-slate-200 bg-white"><div className="container-shell py-8"><p className="eyebrow">Professional highlights</p><dl className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">{highlights.map(([label,value]) => <div key={label} className="border-l-2 border-slate-200 pl-4"><dt className="text-sm font-bold">{label}</dt><dd className="mt-1 text-xs leading-5 text-slate-600">{value}</dd></div>)}</dl></div></section>
+
+    <section className="section-space"><div className="container-shell">
+      <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
+        <div><p className="eyebrow">Featured case study</p><h2 className="mt-3 font-[var(--font-manrope)] text-3xl font-bold">Lightweight WMS & Aftersales Inventory Control</h2><p className="mt-4 leading-7 text-slate-600">The strongest example of how I connect warehouse operations, ERP references, business rules, inventory data and reporting controls.</p></div>
+        <article className="rounded-2xl border border-slate-300 bg-white p-6 shadow-soft sm:p-8">
+          <div className="grid gap-6 md:grid-cols-2"><div><p className="snapshot-label">Business problem</p><p className="mt-2 text-sm leading-6">Fragmented records made physical stock, ERP references, mixed pallets, dispatch and repair returns difficult to reconcile.</p></div><div><p className="snapshot-label">My role</p><p className="mt-2 text-sm leading-6">Business analyst and system designer for a spreadsheet-based control prototype.</p></div><div><p className="snapshot-label">What I designed</p><p className="mt-2 text-sm leading-6">A single transaction ledger, master data, stock rules, current-stock view, warehouse layout and exception reporting.</p></div><div><p className="snapshot-label">Prototype outcome</p><p className="mt-2 text-sm leading-6">A traceable model that demonstrates consistent stock status and audit-ready movement history.</p></div></div>
+          <div className="mt-7 border-t border-slate-200 pt-6"><p className="snapshot-label">Main deliverables</p><div className="mt-3 flex flex-wrap gap-2">{["Transaction ledger","Business rules","Stock calculation","Exception dashboard","UAT scenarios"].map(item => <span key={item} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{item}</span>)}</div><Link href="/projects/excel-warehouse-control" className="mt-6 inline-flex items-center text-sm font-bold text-teal-700 hover:text-teal-900">View case study <ArrowRightIcon className="ml-2 h-4 w-4" /></Link></div>
+        </article>
+      </div>
+    </div></section>
+
+    <section className="section-space bg-slate-50"><div className="container-shell">
+      <p className="eyebrow">What I bring</p><h2 className="mt-3 max-w-2xl font-[var(--font-manrope)] text-3xl font-bold">Business analysis grounded in operational reality</h2>
+      <div className="mt-8 grid gap-5 md:grid-cols-2">{capabilities.map(([title,text]) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><CheckCircleIcon className="h-5 w-5 text-teal-700" /><h3 className="mt-4 font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></article>)}</div>
+    </div></section>
+    <ContactCTA />
   </>;
 }
