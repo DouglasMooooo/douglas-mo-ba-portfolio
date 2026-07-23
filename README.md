@@ -1,23 +1,33 @@
 # Douglas Mo — Business Analyst Portfolio
 
-A recruiter-friendly Business Analyst portfolio built with synthetic data. It demonstrates how Douglas frames business problems, writes SQL, defines KPIs, designs Power BI-style dashboards, maps processes, documents requirements, writes Jira-style user stories, and turns analysis into practical recommendations.
+A recruiter-focused portfolio positioning Douglas as a Business Analyst connecting operations, finance and data. The site leads with business problems, individual contribution, controlled workflows and decision-ready reporting rather than tool demonstrations.
 
-## Portfolio positioning
+## Portfolio structure
 
-The portfolio supports applications for Business Analyst, Data Analyst, Commercial Analyst, Finance Analyst, Operations Analyst, and Supply Chain Analyst roles. Four end-to-end case studies cover warehouse inventory and dispatch, sales performance and customer retention, retail replenishment, and responsible loan decision support.
+The flagship case study is **Lightweight WMS & Aftersales Inventory Control**. Four additional cases cover sales and customer retention, retail replenishment, warehouse inventory reporting and loan decision support.
+
+Every project opens with a one-minute snapshot and separates:
+
+- business context and problem;
+- Douglas's contribution;
+- analysis, requirements and business rules;
+- process or reporting prototype;
+- planned validation;
+- labelled prototype outcome or expected impact;
+- supporting evidence in expandable sections.
 
 ## Tech stack
 
 - Next.js App Router
 - TypeScript
 - Tailwind CSS
-- Static synthetic data in TypeScript
 - Reusable React components
-- Vercel-ready, with no backend or paid services
+- Static case-study content
+- Vercel deployment
 
 ## Run locally
 
-Requirements: Node.js 20.9 or later and npm.
+Requires Node.js 20.9 or later.
 
 ```bash
 npm install
@@ -26,9 +36,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Create a production build with:
+Production checks:
 
 ```bash
+npm run lint
 npm run build
 npm start
 ```
@@ -37,48 +48,20 @@ npm start
 
 ```text
 app/          Pages and routes
-components/   Reusable interface and BA deliverable components
-data/         Synthetic project datasets and case-study content
+components/   Reusable portfolio and case-study components
+data/         Case-study content and synthetic demonstration data
 lib/          Calculation and formatting helpers
 docs/         Portfolio maintenance notes
 ```
 
-## Deploy to Vercel
+## Deployment
 
-1. Push this project to a GitHub repository.
-2. In Vercel, select **Add New → Project** and import the repository.
-3. Keep the detected framework as Next.js and the build command as `npm run build`.
-4. Deploy, then replace the placeholder portfolio URL in this README and the Contact page.
+The repository is connected to Vercel. Pull requests receive preview deployments; merges to `main` create production deployments.
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for complete GitHub, Vercel, and CI/CD instructions.
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for deployment notes.
 
-## GitHub-to-Vercel CI/CD
+## Evidence and data status
 
-Connecting the GitHub repository to Vercel creates a simple deployment pipeline. Every push to `main` produces a production deployment. Pull requests receive isolated preview deployments for review, and merging an approved pull request into `main` promotes the new version through a fresh production build.
+Public examples use synthetic, anonymised or reformatted data. Dashboard visuals are labelled as reporting prototypes unless a genuine Power BI artefact is available. No production implementation, stakeholder interview, quantified saving or formal UAT outcome is claimed without supporting evidence.
 
-## How to use this portfolio on LinkedIn
-
-1. Add the final Vercel URL to the LinkedIn **Featured** section.
-2. Add the URL to the website field under **Contact info**.
-3. Add selected work under LinkedIn **Projects** using these titles:
-   - Warehouse Inventory & Dispatch Analysis
-   - Sales Performance & Customer Retention Dashboard
-   - Retail Replenishment Process Improvement
-   - Loan Approval Decision Support Case Study
-4. Suggested headline: **Business Analytics Graduate | Business Analyst Portfolio | SQL, Power BI, Process Mapping, Requirements & Data Insights**
-
-## How to use this portfolio on resume
-
-Add this line near the contact details:
-
-> Portfolio: https://douglas-mo-ba-portfolio.vercel.app
-
-Suggested project bullet:
-
-> Built a Vercel-hosted Business Analyst portfolio using synthetic datasets to demonstrate SQL analysis, Power BI-style dashboard design, process mapping, requirements documentation, Jira user stories, acceptance criteria, stakeholder analysis, and business recommendations across warehouse operations, sales performance, retail replenishment, and loan approval scenarios.
-
-## Synthetic data disclaimer
-
-All datasets in this portfolio are synthetic and created for demonstration purposes only. They are designed to demonstrate business analysis methods, SQL logic, dashboard design, process mapping, requirements documentation, and Jira-style delivery thinking.
-
-No confidential company, customer, employee, or applicant information is used.
+The real operational Google Sheet that informed the WMS logic is not modified or published by this repository.

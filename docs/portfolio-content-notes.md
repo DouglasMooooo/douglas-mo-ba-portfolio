@@ -2,15 +2,27 @@
 
 ## Positioning
 
-This portfolio is designed to make Douglas Mo's business-analysis capability clear within a short recruiter scan. The narrative order is: business problem, data evidence, decision design, delivery detail, and recommendation.
+The first scan should answer: what type of analyst Douglas is, what business problems he can structure, which case is strongest and what a hiring manager should do next.
 
-## Before publishing
+The narrative order is business problem, individual contribution, evidence, proposed solution, validation and a clearly labelled outcome.
 
-- Replace contact placeholders in `app/contact/page.tsx`.
-- Review project language against Douglas's current resume and LinkedIn profile.
-- Keep all datasets synthetic; never paste employer, customer, applicant, or commercially sensitive information into this repository.
-- Replace the placeholder Vercel URL in the README after the production deployment.
+## Evidence controls
 
-## Maintenance
+- Do not expose or modify the operational Google Sheet.
+- Do not present a prototype as a deployed system.
+- Use **Expected impact**, **Projected**, **Estimated** or **Prototype outcome** when evidence is not available.
+- Do not claim completed stakeholder interviews, formal sign-off, production UAT, user counts, savings or performance percentages without source material.
+- Label public case-study data as synthetic, anonymised or reformatted.
+- Use “reporting prototype” unless a genuine Power BI file or screenshot is supplied.
 
-Add new projects only when they show a genuinely different business problem or BA method. Strong evidence is more useful than a large project count.
+## Materials to add when available
+
+- Current resume PDF
+- Genuine Power BI screenshots or PBIX file
+- Approved process map
+- Requirements and UAT examples
+- Short dashboard walkthrough
+- Verified impact measures
+- Confirmed mobility and availability wording
+
+Add new projects only when they demonstrate a genuinely different business problem or analysis capability.

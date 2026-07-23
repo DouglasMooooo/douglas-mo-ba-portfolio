@@ -1,31 +1,97 @@
 import Link from "next/link";
-import { ArrowLeftIcon, ArrowRightIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
 import type { CaseStudy } from "@/data/types";
-import DisclaimerBanner from "./DisclaimerBanner";
-import SectionHeader from "./SectionHeader";
-import StakeholderMatrix from "./StakeholderMatrix";
-import DataTable from "./DataTable";
-import SQLBlock from "./SQLBlock";
+import BeforeAfter from "./BeforeAfter";
+import ContactCTA from "./ContactCTA";
+import DashboardBrief from "./DashboardBrief";
 import DashboardMockup from "./DashboardMockup";
-import ProcessMap from "./ProcessMap";
-import RequirementSection from "./RequirementSection";
+import DataTable from "./DataTable";
+import DisclaimerBanner from "./DisclaimerBanner";
+import EvidenceAccordion from "./EvidenceAccordion";
 import JiraStoryCard from "./JiraStoryCard";
-import InsightCard from "./InsightCard";
+import MyContribution from "./MyContribution";
+import ProcessMap from "./ProcessMap";
+import ProjectSnapshot from "./ProjectSnapshot";
 import RecommendationCard from "./RecommendationCard";
+import RequirementSection from "./RequirementSection";
+import SectionHeader from "./SectionHeader";
+import SQLBlock from "./SQLBlock";
+import StakeholderMatrix from "./StakeholderMatrix";
 
-const Nav = () => <nav className="sticky top-[73px] z-30 hidden border-y border-slate-200 bg-white/95 backdrop-blur lg:block"><div className="container-shell flex gap-6 overflow-x-auto py-3 text-xs font-bold text-slate-500"><a href="#context">Context</a><a href="#data">Data</a><a href="#analysis">SQL</a><a href="#dashboard">Dashboard</a><a href="#process">Process</a><a href="#requirements">Requirements</a><a href="#delivery">Jira delivery</a><a href="#outcomes">Outcomes</a></div></nav>;
+const Nav = () => <nav aria-label="Case study sections" className="sticky top-[73px] z-30 hidden border-y border-slate-200 bg-white/95 backdrop-blur lg:block"><div className="container-shell flex gap-6 overflow-x-auto py-3 text-xs font-bold text-slate-600"><a href="#context">Context</a><a href="#contribution">My contribution</a><a href="#analysis">Analysis</a><a href="#solution">Solution</a><a href="#requirements">Requirements</a><a href="#process">Process</a><a href="#dashboard">Prototype</a><a href="#uat">UAT</a><a href="#outcome">Outcome</a><a href="#evidence">Evidence</a></div></nav>;
 
 export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   return <>
-    <section className="hero-bright text-white"><div className="container-shell py-16 sm:py-24"><Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-blue-100"><ArrowLeftIcon className="h-4 w-4" /> All projects</Link><p className="mt-10 text-xs font-bold uppercase tracking-[0.2em] text-blue-100">Case study · {study.domain}</p><h1 className="mt-4 max-w-5xl font-[var(--font-manrope)] text-4xl font-extrabold tracking-tight sm:text-6xl">{study.title}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-blue-50/90">{study.summary}</p><div className="mt-10 flex flex-wrap gap-2">{study.skills.slice(0,6).map(s=><span key={s} className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white">{s}</span>)}</div></div></section><Nav />
-    <section id="context" className="section-space"><div className="container-shell"><DisclaimerBanner /><div className="mt-16 grid gap-10 lg:grid-cols-3"><div><p className="eyebrow">01 · Executive summary</p><h2 className="mt-3 font-[var(--font-manrope)] text-3xl font-extrabold">From business problem to decision support</h2></div><div className="space-y-7 lg:col-span-2"><div><h3 className="font-bold">Business context</h3><p className="mt-2 leading-7 text-slate-600">{study.context}</p></div><div><h3 className="font-bold">Problem statement</h3><p className="mt-2 leading-7 text-slate-600">{study.problem}</p></div><div className="rounded-2xl bg-teal-50 p-5"><p className="text-xs font-bold uppercase tracking-wider text-teal-700">Analysis objective</p><p className="mt-2 font-semibold leading-7 text-teal-950">{study.objective}</p></div></div></div><div className="mt-20"><SectionHeader eyebrow="Stakeholder analysis" title="People, needs, and engagement" description="The analysis begins with who makes, informs, and is affected by the decision." /><div className="mt-8"><StakeholderMatrix stakeholders={study.stakeholders} /></div></div></div></section>
-    <section id="data" className="section-space bg-sand"><div className="container-shell"><SectionHeader eyebrow="02 · Synthetic dataset" title="Believable data, transparent boundaries" description="The following connected tables make the analytical logic concrete while protecting real company and customer information." /><div className="mt-10 grid gap-6">{study.tables.map(t=><DataTable key={t.title} title={t.title} rows={t.rows} maxRows={t.rows.length>15?8:undefined} />)}</div><div className="mt-14"><h3 className="font-[var(--font-manrope)] text-2xl font-extrabold">Key business questions</h3><div className="mt-5 grid gap-3 md:grid-cols-2">{study.questions.map((q,i)=><div key={q} className="flex gap-4 rounded-xl border border-slate-200 bg-white p-4"><span className="font-mono text-xs font-bold text-teal-700">Q{i+1}</span><p className="text-sm font-semibold">{q}</p></div>)}</div></div></div></section>
-    <section id="analysis" className="section-space"><div className="container-shell"><SectionHeader eyebrow="03 · SQL analysis" title="Logic that connects data to decisions" description="Each query answers a defined business question and turns raw records into an operational or commercial signal." /><div className="mt-10 grid gap-6 xl:grid-cols-2">{study.sql.map(s=><SQLBlock key={s.title} {...s} />)}</div></div></section>
-    <section id="dashboard" className="section-space bg-sand"><div className="container-shell"><SectionHeader eyebrow="04 · Dashboard design" title="One screen, clear priorities" description="A Power BI-style concept designed around decisions, exceptions, trends, and supporting detail." /><div className="mt-10"><DashboardMockup title={study.title} kpis={study.kpis} charts={study.charts} /></div></div></section>
-    <section id="process" className="section-space"><div className="container-shell"><SectionHeader eyebrow="05 · Process improvement" title="Move from current friction to controlled flow" description="The future state adds timely signals, explicit ownership, and measurable completion." /><div className="mt-10"><ProcessMap asIs={study.asIs} toBe={study.toBe} /></div></div></section>
-    <section id="requirements" className="section-space bg-sand"><div className="container-shell"><SectionHeader eyebrow="06 · Requirements" title="Translate needs into testable scope" description="Requirements separate the business outcome from system behaviour and quality expectations." /><div className="mt-10"><RequirementSection groups={study.requirements} /></div></div></section>
-    <section id="delivery" className="section-space"><div className="container-shell"><SectionHeader eyebrow="07 · Jira-style delivery" title="Stories with acceptance built in" description="The case moves from analysis into an incremental, testable delivery backlog." /><div className="mt-10 grid gap-5 lg:grid-cols-2">{study.stories.map(s=><JiraStoryCard key={s.id} story={s} />)}</div></div></section>
-    {study.ethicalAI && <section className="section-space bg-ink text-white"><div className="container-shell"><SectionHeader eyebrow="Responsible decision support" title="Ethical AI and governance controls" description="The design deliberately supports human judgement rather than replacing it." /><div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{study.ethicalAI.map(item=><article key={item.title} className="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 className="font-bold text-teal-300">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{item.text}</p></article>)}</div></div></section>}
-    <section id="outcomes" className="section-space bg-sand"><div className="container-shell"><SectionHeader eyebrow="08 · Findings and action" title="Analysis that ends with a recommendation" /><h3 className="mt-10 font-[var(--font-manrope)] text-xl font-extrabold">Insights</h3><div className="mt-5 grid gap-5 md:grid-cols-3">{study.insights.map(i=><InsightCard key={i.title} {...i} />)}</div><h3 className="mt-14 font-[var(--font-manrope)] text-xl font-extrabold">Recommendations</h3><div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{study.recommendations.map(r=><RecommendationCard key={r.title} {...r} />)}</div><div className="mt-16 grid gap-8 rounded-3xl bg-ink p-7 text-white sm:p-10 lg:grid-cols-2"><div><p className="eyebrow text-teal-300">Estimated business impact</p><h3 className="mt-3 font-[var(--font-manrope)] text-3xl font-extrabold">What better decisions could unlock</h3></div><ul className="grid gap-3">{study.impact.map(i=><li key={i} className="flex gap-3 text-sm text-slate-200"><CheckCircleIcon className="h-5 w-5 shrink-0 text-teal-300" />{i}</li>)}</ul></div><div className="mt-12 flex justify-end"><Link href="/projects" className="button-primary">Explore all projects <ArrowRightIcon className="ml-2 h-4 w-4" /></Link></div></div></section>
+    <section className="case-hero text-white"><div className="container-shell py-12 sm:py-16"><Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-white"><ArrowLeftIcon className="h-4 w-4" /> All projects</Link><p className="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-teal-300">{study.projectType} · {study.domain}</p><h1 className="mt-3 max-w-5xl font-[var(--font-manrope)] text-4xl font-bold tracking-tight sm:text-6xl">{study.title}</h1><p className="mt-5 max-w-3xl text-lg leading-8 text-slate-200">{study.summary}</p><div className="mt-7 flex flex-wrap gap-2">{study.tools.map(item => <span key={item} className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-slate-200">{item}</span>)}</div></div></section>
+    <Nav />
+    <ProjectSnapshot study={study} />
+
+    <section id="context" className="section-space scroll-mt-28"><div className="container-shell">
+      <DisclaimerBanner />
+      <div className="mt-12 grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
+        <SectionHeader eyebrow="01 · Business context" title="Start with the operating problem" />
+        <div className="grid gap-6">
+          <div><h3 className="font-bold">Context</h3><p className="mt-2 leading-7 text-slate-600">{study.context}</p></div>
+          <div><h3 className="font-bold">Problem statement</h3><p className="mt-2 leading-7 text-slate-600">{study.problem}</p></div>
+          <div className="rounded-2xl border-l-4 border-teal-700 bg-slate-50 p-5"><p className="text-xs font-bold uppercase tracking-wider text-slate-500">Analysis objective</p><p className="mt-2 font-semibold leading-7">{study.objective}</p></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="contribution" className="pb-16 sm:pb-24 scroll-mt-28"><div className="container-shell"><MyContribution items={study.contribution} /></div></section>
+
+    <section id="analysis" className="section-space scroll-mt-28 bg-slate-50"><div className="container-shell">
+      <SectionHeader eyebrow="02 · Analysis and evidence" title="Questions first, tools second" description="The analysis is organised around decisions the business needs to make." />
+      <div className="mt-8 grid gap-3 md:grid-cols-2">{study.questions.map((question,index) => <div key={question} className="rounded-xl border border-slate-200 bg-white p-4"><span className="text-xs font-bold text-teal-700">Q{index + 1}</span><p className="mt-2 text-sm font-semibold leading-6">{question}</p></div>)}</div>
+      <div className="mt-10 grid gap-5 md:grid-cols-3">{study.insights.map(item => <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-5"><h3 className="font-bold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p></article>)}</div>
+    </div></section>
+
+    <section id="solution" className="section-space scroll-mt-28"><div className="container-shell">
+      <SectionHeader eyebrow="03 · Proposed solution" title="A controlled response to the problem" description="Recommendations remain proposals unless supported by evidence of implementation." />
+      <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{study.recommendations.map(item => <RecommendationCard key={item.title} {...item} />)}</div>
+    </div></section>
+
+    <section id="requirements" className="section-space scroll-mt-28 bg-slate-50"><div className="container-shell">
+      <SectionHeader eyebrow="04 · Requirements and business rules" title="Define the outcome, behaviour and quality bar" />
+      <div className="mt-8"><RequirementSection groups={study.requirements} /></div>
+    </div></section>
+
+    <section id="process" className="section-space scroll-mt-28"><div className="container-shell">
+      <SectionHeader eyebrow="05 · Process improvement" title="Move from friction to a controlled flow" />
+      <div className="mt-8"><BeforeAfter before={study.asIs} after={study.toBe} beforeTitle="Current state" afterTitle="Proposed state" /></div>
+      <div className="mt-8"><EvidenceAccordion title="View process sequence" summary="A step-by-step comparison of the current and proposed workflow."><ProcessMap asIs={study.asIs} toBe={study.toBe} /></EvidenceAccordion></div>
+    </div></section>
+
+    <section id="dashboard" className="section-space scroll-mt-28 bg-slate-50"><div className="container-shell">
+      <SectionHeader eyebrow="06 · Reporting prototype" title="Decision-ready reporting, clearly labelled" description="This is a reporting mock-up based on defined KPI logic, not a published Power BI report." />
+      <div className="mt-8"><DashboardBrief context={study.dashboardContext} /></div>
+      <div className="mt-8"><DashboardMockup title={study.title} kpis={study.kpis} charts={study.charts} /></div>
+    </div></section>
+
+    <section id="uat" className="section-space scroll-mt-28"><div className="container-shell">
+      <SectionHeader eyebrow="07 · UAT and validation" title="Define how the prototype should be tested" description="These are planned validation scenarios, not claims of production acceptance." />
+      <ol className="mt-8 grid gap-4 md:grid-cols-3">{study.uatScenarios.map((item,index) => <li key={item} className="rounded-2xl border border-slate-200 bg-white p-5"><span className="text-xs font-bold text-teal-700">TEST {String(index + 1).padStart(2,"0")}</span><p className="mt-3 text-sm leading-6 text-slate-700">{item}</p></li>)}</ol>
+    </div></section>
+
+    {study.ethicalAI && <section className="section-space bg-ink text-white"><div className="container-shell"><SectionHeader eyebrow="Responsible decision support" title="Governance is part of the design" description="The prototype supports human judgement rather than replacing it." /><div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{study.ethicalAI.map(item => <article key={item.title} className="rounded-2xl border border-white/10 p-5"><h3 className="font-bold text-teal-300">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{item.text}</p></article>)}</div></div></section>}
+
+    <section id="outcome" className="section-space scroll-mt-28 bg-slate-50"><div className="container-shell">
+      <SectionHeader eyebrow={`08 · ${study.outcomeLabel}`} title="What the work demonstrates" />
+      <div className="mt-8 grid gap-8 lg:grid-cols-2">
+        <div className="rounded-2xl bg-ink p-7 text-white"><p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-300">{study.outcomeLabel}</p><ul className="mt-5 space-y-3">{study.impact.map(item => <li key={item} className="flex gap-3 text-sm leading-6 text-slate-200"><CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-teal-300" />{item}</li>)}</ul></div>
+        <div><h3 className="font-[var(--font-manrope)] text-xl font-bold">Lessons learned</h3><ul className="mt-5 space-y-4">{study.lessons.map(item => <li key={item} className="border-l-2 border-slate-300 pl-4 text-sm leading-6 text-slate-700">{item}</li>)}</ul></div>
+      </div>
+    </div></section>
+
+    <section id="evidence" className="section-space scroll-mt-28"><div className="container-shell">
+      <SectionHeader eyebrow="09 · Supporting evidence" title="Detail available when needed" description="Full scripts, tables and delivery artefacts are folded so the business story remains easy to scan." />
+      <div className="mt-8 space-y-4">
+        <EvidenceAccordion title="SQL analysis" summary={`${study.sql.length} decision-focused queries with business questions and logic.`}><div className="grid gap-6 xl:grid-cols-2">{study.sql.map(item => <SQLBlock key={item.title} {...item} />)}</div></EvidenceAccordion>
+        <EvidenceAccordion title="Synthetic data tables" summary={`${study.tables.length} connected tables used to demonstrate the analysis.`}><div className="grid gap-6">{study.tables.map(table => <DataTable key={table.title} title={table.title} rows={table.rows} maxRows={8} />)}</div></EvidenceAccordion>
+        <EvidenceAccordion title="Proposed stakeholder map" summary="Roles, needs and a proposed engagement approach—not a claim of completed interviews."><StakeholderMatrix stakeholders={study.stakeholders} /></EvidenceAccordion>
+        <EvidenceAccordion title="User stories and acceptance criteria" summary={`${study.stories.length} Jira-style stories with prototype-ready acceptance criteria.`}><div className="grid gap-5 lg:grid-cols-2">{study.stories.map(story => <JiraStoryCard key={story.id} story={story} />)}</div></EvidenceAccordion>
+      </div>
+    </div></section>
+    <ContactCTA />
   </>;
 }

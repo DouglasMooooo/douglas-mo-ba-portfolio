@@ -28,6 +28,34 @@ export const warehouseCase: CaseStudy = {
   context: "A growing clean-energy warehouse needs better visibility of stock availability, delayed orders, low-stock SKUs, and dispatch performance. Manual checking slows fulfilment and limits reporting visibility.",
   problem: "Warehouse coordinators do not have a consolidated view of available, reserved, and damaged stock or consistent dispatch delay reasons. This creates avoidable effort and weak decision support.",
   objective: "Define one shared inventory view, standardise operational measures, and surface exceptions early enough for teams to act.",
+  role: "Business analyst and reporting designer",
+  projectType: "Portfolio case study",
+  dataStatus: "Synthetic dataset",
+  tools: ["SQL", "KPI design", "Process mapping", "Reporting prototype"],
+  deliverables: ["Inventory reporting prototype", "KPI definitions", "Exception logic", "Requirements and UAT scenarios"],
+  contribution: [
+    "I defined the business questions for stock pressure, dispatch delay and reorder risk.",
+    "I designed the connected product, stock, order and transaction dataset.",
+    "I translated inventory and dispatch rules into SQL, KPI definitions and exception views.",
+    "I mapped the current and proposed reporting process and documented testable requirements.",
+  ],
+  dashboardContext: {
+    businessQuestion: "Where are stock, dispatch and reorder exceptions concentrated?",
+    dataSource: "Synthetic products, stock balance, orders and inventory transactions",
+    filters: ["Date", "Category", "Location", "Order status"],
+    audience: "Warehouse, operations, sales and procurement teams",
+    decision: "Prioritise low-stock items, delayed orders and constrained inventory.",
+  },
+  uatScenarios: [
+    "Verify a SKU below its reorder level appears in the exception list.",
+    "Reconcile dashboard stock totals to the synthetic stock balance table.",
+    "Confirm delayed-order filters retain the approved delay reason.",
+  ],
+  outcomeLabel: "Expected impact",
+  lessons: [
+    "Availability, reservations and damage need separate definitions before reporting is trusted.",
+    "This case is best positioned as the reporting layer that complements the flagship WMS system design.",
+  ],
   stakeholders: [
     {stakeholder:"Warehouse Coordinator",interest:"High",influence:"High",needs:"Daily pick, stock and exception view",strategy:"Co-design and daily feedback"},{stakeholder:"Operations Manager",interest:"High",influence:"High",needs:"Service and productivity KPIs",strategy:"Weekly decision review"},{stakeholder:"Sales Team",interest:"High",influence:"Medium",needs:"Reliable order status",strategy:"Exception alerts"},{stakeholder:"Procurement Team",interest:"High",influence:"High",needs:"Reorder signals and lead time",strategy:"Threshold governance"},{stakeholder:"Finance Team",interest:"Medium",influence:"High",needs:"Consistent inventory valuation",strategy:"Definition sign-off"},{stakeholder:"Customer Service",interest:"High",influence:"Medium",needs:"Delay reasons and ETA context",strategy:"Dashboard access"}
   ],
@@ -46,10 +74,10 @@ export const warehouseCase: CaseStudy = {
   asIs:["Customer order received","Manual stock check","Stock available?","Pick & pack","Dispatch / backorder"], toBe:["Order received","Auto stock validation","Auto reserve stock","Generate pick list","Dashboard update"],
   requirements:[{title:"Business Requirements",items:["Consolidated inventory and dispatch dashboard","Automated low-stock alerts","Visibility of delayed orders and reasons"]},{title:"Functional Requirements",items:["Filter stock by category, location and SKU","Filter orders by date, status and delay reason","Calculate reorder status and delayed-order rate"]},{title:"Non-Functional Requirements",items:["Daily refresh by 7:00am","Readable on standard desktop screens","Shared definitions across operations and finance"]}],
   stories:[
-    {id:"WH-101",title:"Low-stock SKU visibility",epic:"Inventory visibility",story:"As a warehouse coordinator, I want low-stock SKUs ranked by shortage so that I can prioritise action.",priority:"High",sprint:"Sprint 1",acceptance:["Available stock is compared with reorder level","Users can filter by location and category"],done:"Logic validated, filters tested, owner sign-off recorded."},
-    {id:"WH-102",title:"Delayed order reason dashboard",epic:"Dispatch performance",story:"As an operations manager, I want delay reasons summarised so that I can target root causes.",priority:"High",sprint:"Sprint 1",acceptance:["Delayed rate uses the approved definition","Reasons reconcile to order detail"],done:"KPI and drill-down pass UAT."},
-    {id:"WH-103",title:"Procurement reorder alert",epic:"Inventory visibility",story:"As a buyer, I want a daily alert for breached thresholds so that replenishment starts earlier.",priority:"Medium",sprint:"Sprint 2",acceptance:["Only active SKUs generate alerts","Alert includes supplier and shortage quantity"],done:"Alert schedule tested and runbook published."},
-    {id:"WH-104",title:"Sales dispatch status view",epic:"Dispatch performance",story:"As a salesperson, I want current dispatch status so that customer updates are accurate.",priority:"Medium",sprint:"Sprint 2",acceptance:["Status is searchable by order ID","Last refresh time is visible"],done:"Access approved and sales UAT complete."}
+    {id:"WH-101",title:"Low-stock SKU visibility",epic:"Inventory visibility",story:"As a warehouse coordinator, I want low-stock SKUs ranked by shortage so that I can prioritise action.",priority:"High",sprint:"Sprint 1",acceptance:["Available stock is compared with reorder level","Users can filter by location and category"],done:"Prototype logic reconciles to the synthetic source and planned UAT is documented."},
+    {id:"WH-102",title:"Delayed order reason dashboard",epic:"Dispatch performance",story:"As an operations manager, I want delay reasons summarised so that I can target root causes.",priority:"High",sprint:"Sprint 1",acceptance:["Delayed rate uses the approved definition","Reasons reconcile to order detail"],done:"KPI logic and drill-down have defined prototype validation checks."},
+    {id:"WH-103",title:"Procurement reorder alert",epic:"Inventory visibility",story:"As a buyer, I want a daily alert for breached thresholds so that replenishment starts earlier.",priority:"Medium",sprint:"Sprint 2",acceptance:["Only active SKUs generate alerts","Alert includes supplier and shortage quantity"],done:"Alert rules and an implementation-ready test scenario are documented."},
+    {id:"WH-104",title:"Sales dispatch status view",epic:"Dispatch performance",story:"As a salesperson, I want current dispatch status so that customer updates are accurate.",priority:"Medium",sprint:"Sprint 2",acceptance:["Status is searchable by order ID","Last refresh time is visible"],done:"Access assumptions and planned UAT checks are documented."}
   ],
   insights:[{title:"Reorder exposure is concentrated",text:"Eight of twelve SKUs sit below threshold; inverter and high-power charging lines carry the largest service risk."},{title:"Delay reasons are actionable",text:"Stock shortage, carrier delay, and picking backlog each account for two delayed orders, pointing to three distinct response owners."},{title:"Reservations change the picture",text:"P006, P002, P004 and P001 have more than half as much stock reserved as available, so headline availability can overstate flexibility."}],
   recommendations:[{title:"Standardise stock status logic",text:"Agree Available, Reserved, Damaged and Reorder definitions across warehouse, sales and finance.",impact:"One trusted operational view"},{title:"Publish a daily dispatch dashboard",text:"Refresh exceptions before the morning warehouse huddle and assign every delay reason an owner.",impact:"Faster decisions"},{title:"Introduce governed reorder alerts",text:"Use thresholds as a first signal, reviewed against supplier lead time and open purchase orders.",impact:"Earlier replenishment"},{title:"Track delay reasons consistently",text:"Use a controlled list with required reason selection when an order breaches target.",impact:"Stronger root-cause analysis"}],
