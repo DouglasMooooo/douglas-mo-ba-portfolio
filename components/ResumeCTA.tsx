@@ -1,6 +1,6 @@
 import { DocumentArrowDownIcon } from "@heroicons/react/24/outline";
 
-export const resumeAvailable = false;
+export const resumeAvailable = true;
 
 export default function ResumeCTA({ inverse = false }: { inverse?: boolean }) {
   if (resumeAvailable) {

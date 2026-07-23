@@ -6,10 +6,10 @@ export const metadata = {
 };
 
 const journey = [
-  ["Accounting", "I learned to care about definitions, reconciliation, audit trails and the control behind a number."],
+  ["Accounting", "My accounting background taught me to define measures carefully, reconcile differences and design controls around the number."],
   ["Commercial operations", "Overseas finance and commercial work strengthened my ability to connect management reporting, stakeholders and operational follow-up."],
-  ["Business analytics", "My postgraduate study added structured analysis, SQL, reporting logic and requirements methods."],
-  ["Warehouse and process improvement", "Current warehouse exposure makes stock, status, exception and hand-off problems tangible rather than theoretical."],
+  ["Business analytics", "My postgraduate study helps me translate operating problems into requirements, data logic, reporting and implementation plans."],
+  ["Warehouse and process improvement", "Current warehouse exposure helps me test proposed workflows against real constraints, hand-offs, exceptions and information gaps."],
 ];
 
 const experience = [
@@ -35,7 +35,7 @@ const sections = [
 
 export default function AboutPage() {
   return <>
-    <section className="case-hero text-white"><div className="container-shell py-14 sm:py-20"><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">About</p><h1 className="mt-4 max-w-4xl font-[var(--font-manrope)] text-4xl font-bold sm:text-6xl">I connect the number to the process behind it.</h1><p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">My background spans financial accounting, overseas commercial operations, business analytics, AI-supported workflows and warehouse processes. That combination shapes how I approach controls, requirements and reporting.</p></div></section>
+    <section className="case-hero text-white"><div className="container-shell py-14 sm:py-20"><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">About</p><h1 className="mt-4 max-w-4xl font-[var(--font-manrope)] text-4xl font-bold sm:text-6xl">I connect the number to the process behind it.</h1><p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">My background spans financial accounting, overseas commercial operations, business analytics, AI-supported workflows and warehouse processes. It helps me connect reconciliation and controls with real workflow constraints, requirements, information quality and implementation planning.</p></div></section>
 
     <section className="section-space"><div className="container-shell">
       <p className="eyebrow">Career journey</p><h2 className="mt-3 font-[var(--font-manrope)] text-3xl font-bold">From financial control to operational change</h2>
