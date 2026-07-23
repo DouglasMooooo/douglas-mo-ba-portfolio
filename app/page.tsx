@@ -9,11 +9,11 @@ export const metadata = {
 };
 
 const highlights = [
-  ["Cross-functional perspective", "Accounting, commercial operations, warehouse processes and business analytics"],
-  ["Operational focus", "Inventory control, aftersales, replenishment, reporting and exception management"],
+  ["4+ years cross-functional experience", "Accounting, commercial operations, retail, AI workflows and warehouse processes"],
+  ["Current operational exposure", "Warehouse coordination, ERP and inventory records, logistics and stock reconciliation"],
   ["Five case studies", "System design, commercial analysis, retail operations, reporting and finance controls"],
   ["End-to-end BA capability", "Requirements, process mapping, business rules, SQL, reporting and planned UAT"],
-  ["Location", "Sydney-based; mobility and role availability can be discussed"],
+  ["Work status", "Sydney-based with full Australian working rights"],
 ];
 
 const capabilities = [
