@@ -27,10 +27,10 @@ const outcomes = [
 ];
 
 const sections = [
-  ["What I bring", ["Finance and operational context","Requirements and business rules","Process mapping and gap analysis","SQL, KPI logic and reporting prototypes","UAT support and validation scenarios"]],
+  ["What I bring", ["Finance and operational context","Requirements and business rules","Process mapping and gap analysis","Power Query, star-schema modelling, DAX and SQL","KPI governance, reporting prototypes and UAT"]],
   ["How I work", ["Start with the business problem","Clarify definitions and ownership","Separate evidence from assumptions","Make requirements testable","Label prototypes and expected impact honestly"]],
   ["Business domains", ["Warehouse and aftersales","Inventory and replenishment","Commercial and sales reporting","Finance and decision controls","AI-enabled workflow support"]],
-  ["Tools", ["Excel and Google Sheets","SQL and Python","Power BI data modelling and DAX concepts","Miro and Lucidchart","Jira-style stories","Requirements and UAT artefacts"]],
+  ["Tools", ["Excel and Google Sheets","Power BI, Power Query and DAX","Star-schema modelling and KPI governance","SQL and Python","Miro and Lucidchart","Jira-style stories, requirements and UAT artefacts"]],
 ];
 
 export default function AboutPage() {

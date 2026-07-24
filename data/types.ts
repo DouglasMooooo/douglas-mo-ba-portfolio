@@ -29,4 +29,5 @@ export interface CaseStudy {
   insights: { title: string; text: string }[]; recommendations: { title: string; text: string; impact?: string }[];
   impact: string[]; skills: string[]; ethicalAI?: { title: string; text: string }[];
   operatingModel?: OperatingModel;
+  relatedCase?: { title: string; description: string; href: string };
 }

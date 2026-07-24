@@ -34,6 +34,7 @@ export const salesCase: CaseStudy = {
       {title:"Monthly review",text:"Review unresolved account risks, campaign decisions and definition exceptions with finance and commercial owners."},
     ]
   },
+  relatedCase:{title:"Commercial Performance & Revenue Risk Dashboard",description:"Related Power BI case focused on Power Query, semantic modelling, DAX, dashboard UX and drill-through.",href:"/projects/commercial-performance-power-bi"},
   stakeholders:[{stakeholder:"Commercial Director",interest:"High",influence:"High",needs:"Growth and margin drivers",strategy:"Sponsor review"},{stakeholder:"Sales Managers",interest:"High",influence:"High",needs:"Regional and account performance",strategy:"Weekly working session"},{stakeholder:"Finance",interest:"High",influence:"High",needs:"Reconciled revenue and margin",strategy:"KPI sign-off"},{stakeholder:"Marketing",interest:"High",influence:"Medium",needs:"Campaign ROI",strategy:"Monthly optimisation"},{stakeholder:"Account Managers",interest:"High",influence:"Medium",needs:"At-risk account flags",strategy:"Action lists"}],
   tables:[{title:"Customers",rows:customers},{title:"Products",rows:products},{title:"Sales",rows:sales},{title:"Promotions",rows:promotions}],questions:["Which region generates the highest revenue?","Which segments generate the highest margin?","What is customer retention rate?","Which promotions generate positive ROI?","Which customers are at risk of churn?"],
   sql:[

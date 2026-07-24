@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeftIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon, ArrowRightIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
 import type { CaseStudy } from "@/data/types";
 import BeforeAfter from "./BeforeAfter";
 import ContactCTA from "./ContactCTA";
@@ -101,6 +101,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
         <EvidenceAccordion title="User stories and acceptance criteria" summary={`${study.stories.length} Jira-style stories with prototype-ready acceptance criteria.`}><div className="grid gap-5 lg:grid-cols-2">{study.stories.map(story => <JiraStoryCard key={story.id} story={story} />)}</div></EvidenceAccordion>
       </div>
     </div></section>
+    {study.relatedCase && <section className="border-t border-slate-200 bg-teal-50"><div className="container-shell py-10 sm:flex sm:items-center sm:justify-between sm:gap-8"><div><p className="snapshot-label text-teal-800">Related case study</p><h2 className="mt-2 font-[var(--font-manrope)] text-xl font-bold text-teal-950">{study.relatedCase.title}</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-teal-900">{study.relatedCase.description}</p></div><Link href={study.relatedCase.href} className="mt-5 inline-flex shrink-0 items-center text-sm font-bold text-teal-800 hover:text-teal-950 sm:mt-0">View related case <ArrowRightIcon className="ml-2 h-4 w-4" /></Link></div></section>}
     <ContactCTA />
   </>;
 }

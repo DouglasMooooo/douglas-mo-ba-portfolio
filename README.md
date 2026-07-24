@@ -4,7 +4,7 @@ A recruiter-focused portfolio positioning Douglas as a Business Analyst connecti
 
 ## Portfolio structure
 
-The flagship case study is **Lightweight WMS & Aftersales Inventory Control**. Its **Inventory Exception & Management Reporting Layer** is presented as a linked extension of the same operating model rather than a separate warehouse solution. Three additional cases cover sales and customer retention, retail replenishment and loan decision support.
+The Business Systems flagship is **Lightweight WMS & Aftersales Inventory Control**. The featured analytical case is **Commercial Performance & Revenue Risk Dashboard**, demonstrating Power Query, star-schema modelling, DAX, commercial KPI governance and interactive reporting. The WMS **Inventory Exception & Management Reporting Layer** remains a linked extension, while three additional cases cover sales and customer retention, retail replenishment and loan decision support.
 
 Every project opens with a one-minute snapshot and separates:
 

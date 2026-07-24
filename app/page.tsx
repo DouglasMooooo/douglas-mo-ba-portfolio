@@ -13,14 +13,14 @@ const highlights = [
   ["Workflow improvement", "Current-state analysis, target-state design, hand-offs, rework and communication reduction"],
   ["Information controls", "Completeness, validity, consistency, reconciliation and exception ownership"],
   ["Requirements and UAT", "Business rules, traceability, acceptance criteria and planned validation scenarios"],
-  ["SQL, Excel and reporting", "Business logic, KPI governance, exception views and decision-ready prototypes"],
+  ["Power BI, SQL & data modelling", "Power Query, star-schema modelling, DAX, KPI governance and decision-ready dashboards"],
   ["Operational domains", "Warehouse, inventory, aftersales, commercial reporting and retail replenishment"],
 ];
 
 const capabilities = [
   ["Requirements and systems thinking", "I turn operational gaps into scoped requirements, business rules, user stories and test scenarios."],
   ["Process and control design", "I connect the current workflow, ownership, exceptions and controls before proposing technology."],
-  ["Data and reporting", "I use SQL, KPI definitions and reporting prototypes to make decisions and data-quality issues visible."],
+  ["Data and reporting", "I use Power Query, star-schema models, DAX, SQL and governed KPIs to make decisions and data-quality issues visible."],
   ["Finance and operations context", "My accounting and operational background helps me recognise reconciliation, status and control problems."],
 ];
 
@@ -46,7 +46,18 @@ export default function Home() {
       </div>
     </div></section>
 
-    <section className="section-space bg-slate-50"><div className="container-shell">
+    <section className="section-space border-t border-slate-200 bg-slate-50"><div className="container-shell">
+      <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
+        <div><p className="eyebrow">Featured analytical case</p><h2 className="mt-3 font-[var(--font-manrope)] text-3xl font-bold">Commercial Performance & Revenue Risk Dashboard</h2><p className="mt-4 leading-7 text-slate-600">A focused demonstration of how I connect Power Query, star-schema modelling, DAX and interactive reporting to commercial decisions.</p></div>
+        <article className="rounded-2xl border border-yellow-200 bg-white p-6 shadow-soft sm:p-8">
+          <div className="flex flex-wrap gap-2">{["Power BI","Power Query","DAX","Data Modelling","Commercial Analytics"].map(item => <span key={item} className="rounded-full bg-yellow-50 px-3 py-1.5 text-xs font-bold text-yellow-900">{item}</span>)}</div>
+          <div className="mt-7 grid gap-6 md:grid-cols-2"><div><p className="snapshot-label">Business question</p><p className="mt-2 text-sm leading-6">What changed in revenue and margin, why does it matter, and where should management act?</p></div><div><p className="snapshot-label">Model</p><p className="mt-2 text-sm leading-6">Repeatable Power Query controls, a star-schema semantic model and governed commercial measures.</p></div><div><p className="snapshot-label">Experience</p><p className="mt-2 text-sm leading-6">Executive overview, customer risk, product margin, exceptions and drill-through concepts.</p></div><div><p className="snapshot-label">Boundary</p><p className="mt-2 text-sm leading-6">Portfolio prototype using synthetic data; not presented as a deployed BI solution.</p></div></div>
+          <Link href="/projects/commercial-performance-power-bi" className="mt-7 inline-flex items-center text-sm font-bold text-teal-700 hover:text-teal-900">View Power BI case study <ArrowRightIcon className="ml-2 h-4 w-4" /></Link>
+        </article>
+      </div>
+    </div></section>
+
+    <section className="section-space border-t border-slate-200 bg-white"><div className="container-shell">
       <p className="eyebrow">What I bring</p><h2 className="mt-3 max-w-2xl font-[var(--font-manrope)] text-3xl font-bold">Business analysis grounded in operational reality</h2>
       <div className="mt-8 grid gap-5 md:grid-cols-2">{capabilities.map(([title,text]) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><CheckCircleIcon className="h-5 w-5 text-teal-700" /><h3 className="mt-4 font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></article>)}</div>
     </div></section>

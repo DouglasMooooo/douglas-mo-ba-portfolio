@@ -14,6 +14,7 @@ const links = [
   {label:"LinkedIn",value:"linkedin.com/in/douglas-mo-67344531b",href:"https://www.linkedin.com/in/douglas-mo-67344531b/"},
   {label:"GitHub",value:"github.com/DouglasMooooo",href:"https://github.com/DouglasMooooo"},
   {label:"Flagship WMS case",value:"Lightweight WMS & Aftersales Inventory Control",href:"/projects/excel-warehouse-control"},
+  {label:"Featured Power BI case",value:"Commercial Performance & Revenue Risk Dashboard",href:"/projects/commercial-performance-power-bi"},
   {label:"All case studies",value:"Business analysis projects across operations, commercial and finance domains",href:"/projects"},
 ];
 
