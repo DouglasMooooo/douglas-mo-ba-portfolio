@@ -7,8 +7,9 @@ export const wmsAsIs = [
   "Goods are prepared",
   "Pickup information is communicated separately",
   "Dispatch is recorded in another register",
+  "Outbound SN is checked separately",
   "Faulty-unit return is followed up separately",
-  "Weekly reporting is manually compiled",
+  "Weekly reporting is manually compiled and reconciled",
 ];
 
 export const wmsToBe = [
@@ -85,17 +86,25 @@ export const informationQuality = [
       "Support escalation based on age and priority.",
     ],
   },
+  {
+    title: "Traceability",
+    items: [
+      "Retain the ERP or SH reference and source transaction.",
+      "Link serial number and location movements where unit identity is required.",
+      "Record an adjustment reason and source-row reference for every correction.",
+    ],
+  },
 ];
 
 export const reworkItems = [
-  "Re-entering one event into inventory, dispatch, aftersales and reporting sheets",
-  "Manually counting dispatched quantities",
-  "Repeated serial-number searches",
-  "Manually confirming pickup status",
-  "Manually checking whether faulty units returned",
-  "Maintaining a second manual stock balance",
-  "Recleaning data for weekly reports",
-  "Correcting incomplete records late in the process",
+  { source: "Entering one transaction into multiple sheets", control: "Single controlled transaction ledger" },
+  { source: "Rebuilding weekly shipment totals", control: "Reusable reporting view" },
+  { source: "Maintaining a second manual stock balance", control: "Rule-based calculated stock" },
+  { source: "Repeated serial-number searches", control: "Searchable transaction history" },
+  { source: "Reconfirming pickup status", control: "Recorded outbound status and pickup code" },
+  { source: "Manually checking faulty-unit return status", control: "Open-return exception view" },
+  { source: "Recleaning data before reporting", control: "Entry validation and standardised fields" },
+  { source: "Correcting incomplete records late in the process", control: "Required-field validation at entry" },
 ];
 
 export interface ExceptionRule {

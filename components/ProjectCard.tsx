@@ -4,7 +4,7 @@ import type { ProjectSummary } from "@/data/projects";
 
 export default function ProjectCard({ project, featured = false }: { project: ProjectSummary; featured?: boolean }) {
   return <article className={`group flex h-full flex-col rounded-2xl border bg-white ${featured ? "border-teal-300 p-7 shadow-soft sm:p-9" : "border-slate-200 p-6"}`}>
-    <div className="flex items-center justify-between gap-4"><span className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{project.domain}</span>{featured && <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">Flagship</span>}</div>
+    <div className="flex items-center justify-between gap-4"><span className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{project.domain}</span>{featured ? <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">Flagship</span> : project.extension ? <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800">WMS extension</span> : null}</div>
     <h3 className={`mt-4 font-[var(--font-manrope)] font-bold leading-tight ${featured ? "text-3xl" : "text-xl"}`}>{project.title}</h3>
     <p className="mt-4 text-sm leading-6 text-slate-600">{project.problem}</p>
     <dl className={`mt-6 grid gap-5 ${featured ? "sm:grid-cols-2" : ""}`}><div><dt className="snapshot-label">My role</dt><dd className="mt-2 text-sm text-slate-700">{project.role}</dd></div><div><dt className="snapshot-label">Result</dt><dd className="mt-2 text-sm leading-6 text-slate-700">{project.outcome}</dd></div></dl>

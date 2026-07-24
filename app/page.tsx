@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 const highlights = [
-  ["Cross-functional experience", "4+ years across finance, commercial operations, retail, AI workflows and warehouse processes"],
+  ["Cross-functional experience", "Experience across finance, commercial operations, retail and warehouse workflows since 2021"],
   ["Workflow improvement", "Current-state analysis, target-state design, hand-offs, rework and communication reduction"],
   ["Information controls", "Completeness, validity, consistency, reconciliation and exception ownership"],
   ["Requirements and UAT", "Business rules, traceability, acceptance criteria and planned validation scenarios"],

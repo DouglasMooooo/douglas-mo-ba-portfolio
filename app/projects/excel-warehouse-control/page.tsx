@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowLeftIcon,
-  ArrowPathIcon,
   ArrowRightIcon,
   CheckCircleIcon,
   CircleStackIcon,
@@ -126,7 +125,7 @@ export default function ExcelWarehouseControlPage() {
     </div></section>
 
     <section id="communication" className="section-space scroll-mt-28"><div className="container-shell">
-      <SectionHeading eyebrow="Communication reduction" title="Replace repeated questions with visible operational status." text="The design reduces clarification-based communication by replacing repeated questions with visible statuses, accountable records and exception-driven action lists. Teams communicate about exceptions and decisions rather than repeatedly requesting basic transaction information." />
+      <SectionHeading eyebrow="Communication reduction" title="From clarification-based communication to status-based coordination." text="The target workflow replaces repeated status enquiries with shared operational records. Teams communicate about exceptions and decisions rather than repeatedly requesting basic transaction information. The objective is not to remove communication, but to reduce low-value clarification and make operational communication more actionable." />
       <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white"><table className="min-w-[720px] w-full text-left text-sm"><thead className="bg-ink text-white"><tr><th className="px-5 py-4">Repeated clarification</th><th className="px-5 py-4">Visible control or record</th></tr></thead><tbody className="divide-y divide-slate-100">{communicationReplacements.map(([question,control]) => <tr key={question}><td className="px-5 py-4 text-slate-600">{question}</td><td className="px-5 py-4 font-semibold text-teal-800">{control}</td></tr>)}</tbody></table></div>
     </div></section>
 
@@ -144,12 +143,12 @@ export default function ExcelWarehouseControlPage() {
 
     <section id="quality" className="section-space scroll-mt-28 bg-slate-50"><div className="container-shell">
       <SectionHeading eyebrow="Information-quality control framework" title="Translate quality expectations into field-level controls." text="My BA contribution is to convert completeness, validity, consistency, uniqueness and timeliness expectations into field rules, ownership, exception handling and acceptance criteria." />
-      <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-5">{informationQuality.map(group => <article key={group.title} className="rounded-2xl border border-slate-200 bg-white p-5"><h3 className="font-bold text-teal-800">{group.title}</h3><ul className="mt-4 space-y-3">{group.items.map(item => <li key={item} className="text-sm leading-6 text-slate-600">{item}</li>)}</ul></article>)}</div>
+      <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{informationQuality.map(group => <article key={group.title} className="rounded-2xl border border-slate-200 bg-white p-5"><h3 className="font-bold text-teal-800">{group.title}</h3><ul className="mt-4 space-y-3">{group.items.map(item => <li key={item} className="text-sm leading-6 text-slate-600">{item}</li>)}</ul></article>)}</div>
     </div></section>
 
     <section id="rework" className="section-space scroll-mt-28"><div className="container-shell">
       <SectionHeading eyebrow="Rework reduction" title="Enter once, reuse many times." text="The target-state model follows an enter-once, reuse-many-times principle. Rework is reduced by preventing incomplete records at entry rather than discovering missing information during dispatch, reconciliation or reporting." />
-      <div className="mt-10 grid gap-4 md:grid-cols-2">{reworkItems.map(item => <div key={item} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-5"><ArrowPathIcon className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" /><p className="text-sm leading-6 text-slate-700">{item}</p></div>)}</div>
+      <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white"><table className="min-w-[720px] w-full text-left text-sm"><thead className="bg-ink text-white"><tr><th className="px-5 py-4">Rework source</th><th className="px-5 py-4">Target-state control</th></tr></thead><tbody className="divide-y divide-slate-100">{reworkItems.map(item => <tr key={item.source}><td className="px-5 py-4 text-slate-600">{item.source}</td><td className="px-5 py-4 font-semibold text-teal-800">{item.control}</td></tr>)}</tbody></table></div>
       <p className="mt-6 rounded-xl bg-amber-50 p-5 text-sm leading-6 text-amber-950"><strong>Expected operational impact:</strong> fewer duplicate entries, earlier correction of incomplete records and less manual preparation of weekly reporting. No measured time-saving percentage is claimed.</p>
     </div></section>
 

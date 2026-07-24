@@ -9,6 +9,7 @@ The narrative order is business problem, individual contribution, evidence, prop
 ## Evidence controls
 
 - Do not expose or modify the operational Google Sheet.
+- Do not publish confidential employer reports, customer records, pricing data or source calculations. Present professional outcomes as anonymised, rounded summaries and explain the method at a non-confidential level.
 - Do not present a prototype as a deployed system.
 - Use **Expected impact**, **Projected**, **Estimated** or **Prototype outcome** when evidence is not available.
 - Do not claim completed stakeholder interviews, formal sign-off, production UAT, user counts, savings or performance percentages without source material.
