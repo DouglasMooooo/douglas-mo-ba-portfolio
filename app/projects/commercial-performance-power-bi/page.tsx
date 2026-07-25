@@ -40,11 +40,11 @@ const snapshot = {
   role: "Business Analyst / Power BI Analyst",
   domain: "Commercial performance, sales, profitability and customer retention",
   tools: ["Power BI", "Power Query", "DAX", "Excel"],
-  deliverables: ["Transformation layer", "Star-schema model", "KPI framework", "Four dashboard concepts", "Customer-risk logic", "Drill-through design", "UAT scenarios"],
+  deliverables: ["Power Query transformation layer", "Star-schema semantic model", "KPI framework", "Executive dashboard concept", "Customer risk analysis", "Product and margin analysis", "Exception reporting", "Drill-through pages", "UAT scenarios"],
   outcomeLabel: "Expected impact" as const,
-  impact: ["More consistent reporting, clearer commercial exceptions and easier movement from executive KPIs to supporting evidence"],
-  projectType: "Power BI portfolio case study",
-  dataStatus: "Synthetic and anonymised commercial data",
+  impact: ["Expected improvement in reporting consistency, commercial visibility and management prioritisation"],
+  projectType: "Portfolio case study using synthetic and anonymised commercial data",
+  dataStatus: "Synthetic and anonymised commercial data; no production deployment claimed",
 };
 
 const businessQuestions = [
@@ -171,6 +171,12 @@ export default function CommercialPowerBiPage() {
     <section id="evidence" className="section-space scroll-mt-28"><div className="container-shell">
       <SectionHeading eyebrow="Evidence placeholders" title="Real Power BI assets can be added without inventing screenshots." text="The structure is ready for genuine screenshots once the PBIX report and final synthetic-data views are available." />
       <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{evidencePlaceholders.map(([title,description]) => <EvidencePlaceholder key={title} title={title} description={description} />)}</div>
+      <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+        <p className="eyebrow">Evidence to be added</p>
+        <h3 className="mt-3 font-[var(--font-manrope)] text-2xl font-bold">Replace placeholders without redesigning the case.</h3>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">The finished evidence layer will use the same card structure for genuine Power BI outputs. Until those assets exist, placeholders remain visibly labelled and no screenshot is implied.</p>
+        <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">{["Power Query applied-step evidence","Star-schema Model view","Actual dashboard pages","Customer drill-through behaviour","Selected DAX measures"].map(item => <div key={item} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4"><CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" /><p className="text-sm font-semibold leading-6 text-slate-700">{item}</p></div>)}</div>
+      </div>
       <div className="mt-10 rounded-2xl border border-teal-200 bg-teal-50 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6"><div><p className="text-sm font-bold text-teal-900">Related commercial operating-model case</p><p className="mt-2 text-sm leading-6 text-teal-900">Sales & Customer Retention focuses on account ownership, follow-up actions and the commercial review cycle; this case focuses on BI architecture, DAX and interactive reporting.</p></div><Link href="/projects/sales-retention" className="mt-5 inline-flex shrink-0 items-center text-sm font-bold text-teal-800 hover:text-teal-950 sm:mt-0">View related case <ArrowRightIcon className="ml-2 h-4 w-4" /></Link></div>
     </div></section>
     <ContactCTA />

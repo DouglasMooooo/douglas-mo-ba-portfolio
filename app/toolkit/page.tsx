@@ -29,7 +29,7 @@ const capabilities = [
 ];
 
 const implementationSteps = ["Confirm scope and owners","Map current workflow","Define requirements and rules","Prepare data and prototype","Run planned UAT","Assess change readiness","Prioritise implementation roadmap","Monitor exceptions and adoption"];
-const powerBiCapabilities = ["Power Query","Data modelling","DAX","KPI governance","Time intelligence","Drill-through","Exception reporting","UAT for BI outputs"];
+const powerBiCapabilities = ["Power Query","Data transformation","Star schema","DAX","Time intelligence","KPI governance","Drill-through","Exception reporting","BI UAT"];
 const powerBiFlow = ["Raw data","Power Query","Star-schema model","DAX measures","Dashboard","Drill-through","Business action"];
 
 export default function ToolkitPage() {
@@ -42,7 +42,7 @@ export default function ToolkitPage() {
     </div></section>
 
     <section className="section-space border-y border-slate-200 bg-white"><div className="container-shell">
-      <p className="eyebrow">Power BI capability</p><h2 className="mt-3 max-w-3xl font-[var(--font-manrope)] text-3xl font-bold">Reporting architecture connected to a business decision</h2>
+      <p className="eyebrow">Power BI &amp; Data Modelling</p><h2 className="mt-3 max-w-3xl font-[var(--font-manrope)] text-3xl font-bold">Reporting architecture connected to a business decision</h2>
       <p className="mt-4 max-w-3xl leading-7 text-slate-600">A concise capability view showing how raw commercial data becomes governed measures, interactive evidence and management action. The detailed technical implementation sits in the dedicated Power BI case study.</p>
       <div className="mt-8 flex flex-wrap gap-2">{powerBiCapabilities.map(item => <span key={item} className="rounded-full bg-yellow-50 px-3 py-2 text-xs font-bold text-yellow-900">{item}</span>)}</div>
       <div className="mt-8"><ProcessFlow steps={powerBiFlow} /></div>

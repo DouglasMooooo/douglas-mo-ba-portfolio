@@ -25,6 +25,7 @@ export const powerQueryControls = [
   "Customer IDs matched to approved master data",
   "Product IDs matched to approved master data",
   "Numeric quantity, price and cost fields",
+  "Missing cost values surfaced before margin calculation",
   "Duplicate order-line detection",
   "Standardised region names",
   "Blank customer-segment exceptions",

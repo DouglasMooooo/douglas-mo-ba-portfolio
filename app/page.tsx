@@ -13,7 +13,7 @@ const highlights = [
   ["Workflow improvement", "Current-state analysis, target-state design, hand-offs, rework and communication reduction"],
   ["Information controls", "Completeness, validity, consistency, reconciliation and exception ownership"],
   ["Requirements and UAT", "Business rules, traceability, acceptance criteria and planned validation scenarios"],
-  ["Power BI, SQL & data modelling", "Power Query, star-schema modelling, DAX, KPI governance and decision-ready dashboards"],
+  ["Power BI, SQL & data modelling", "Power Query, star-schema modelling, DAX, KPI governance, exception reporting and decision-ready dashboards"],
   ["Operational domains", "Warehouse, inventory, aftersales, commercial reporting and retail replenishment"],
 ];
 

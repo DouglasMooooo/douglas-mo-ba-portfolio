@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 const email = "d157156@gmail.com";
-const roles = ["Business Analyst","Business Systems Analyst","Operations Analyst","Supply Chain Analyst","Data Analyst","Finance Analyst","Process Improvement Officer"];
+const roles = ["Business Analyst","Business Systems Analyst","Power BI Analyst","Operations Analyst","Supply Chain Analyst","Data Analyst","Finance Analyst","Process Improvement Officer"];
 const links = [
   {label:"LinkedIn",value:"linkedin.com/in/douglas-mo-67344531b",href:"https://www.linkedin.com/in/douglas-mo-67344531b/"},
   {label:"GitHub",value:"github.com/DouglasMooooo",href:"https://github.com/DouglasMooooo"},

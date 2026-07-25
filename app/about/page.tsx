@@ -21,7 +21,7 @@ const experience = [
 
 const outcomes = [
   ["Forecasting", "Improved reported forecasting accuracy from 70% to 94% through structured analysis and reporting improvements."],
-  ["Revenue risk", "Identified approximately AUD 1.8 million in potential revenue risks through analytical reporting."],
+  ["Revenue risk", "Identified approximately AUD 1.8 million in revenue at risk through analytical reporting."],
   ["Commercial performance", "Improved reported promotional ROI from 8% to 23% through commercial performance analysis."],
   ["Customer retention", "Improved reported customer retention from 78% to 84% through monitoring and stakeholder follow-up."],
 ];
