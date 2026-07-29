@@ -19,7 +19,7 @@ import SectionHeader from "./SectionHeader";
 import SQLBlock from "./SQLBlock";
 import StakeholderMatrix from "./StakeholderMatrix";
 
-const Nav = ({ hasOperatingModel }: { hasOperatingModel: boolean }) => <nav aria-label="Case study sections" className="sticky top-[73px] z-30 hidden border-y border-slate-200 bg-white/95 backdrop-blur lg:block"><div className="container-shell flex gap-6 overflow-x-auto py-3 text-xs font-bold text-slate-600"><a href="#context">Context</a><a href="#contribution">My contribution</a><a href="#analysis">Analysis</a><a href="#solution">Solution</a>{hasOperatingModel && <a href="#operating-model">Operating model</a>}<a href="#requirements">Requirements</a><a href="#process">Process</a><a href="#dashboard">Prototype</a><a href="#uat">UAT</a><a href="#outcome">Outcome</a><a href="#evidence">Evidence</a></div></nav>;
+const Nav = ({ hasOperatingModel }: { hasOperatingModel: boolean }) => <nav aria-label="Case study sections" className="sticky top-[76px] z-30 hidden border-y border-slate-200 bg-white/95 backdrop-blur lg:block"><div className="container-shell flex gap-7 overflow-x-auto py-3 text-xs font-bold text-slate-600 [&_a]:border-b-2 [&_a]:border-transparent [&_a]:pb-1 [&_a:hover]:border-teal-600 [&_a:hover]:text-ink"><a href="#context">Context</a><a href="#contribution">My contribution</a><a href="#analysis">Analysis</a><a href="#solution">Solution</a>{hasOperatingModel && <a href="#operating-model">Operating model</a>}<a href="#requirements">Requirements</a><a href="#process">Process</a><a href="#dashboard">Prototype</a><a href="#uat">UAT</a><a href="#outcome">Outcome</a><a href="#evidence">Evidence</a></div></nav>;
 
 export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   return <>
@@ -43,8 +43,8 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
 
     <section id="analysis" className="section-space scroll-mt-28 bg-slate-50"><div className="container-shell">
       <SectionHeader eyebrow="02 · Analysis and evidence" title="Questions first, tools second" description="The analysis is organised around decisions the business needs to make." />
-      <div className="mt-8 grid gap-3 md:grid-cols-2">{study.questions.map((question,index) => <div key={question} className="rounded-xl border border-slate-200 bg-white p-4"><span className="text-xs font-bold text-teal-700">Q{index + 1}</span><p className="mt-2 text-sm font-semibold leading-6">{question}</p></div>)}</div>
-      <div className="mt-10 grid gap-5 md:grid-cols-3">{study.insights.map(item => <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-5"><h3 className="font-bold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p></article>)}</div>
+      <div className="mt-8 grid gap-x-8 md:grid-cols-2">{study.questions.map((question,index) => <div key={question} className="border-t border-slate-300 py-4"><span className="text-xs font-bold text-teal-700">Q{index + 1}</span><p className="mt-2 text-sm font-semibold leading-6">{question}</p></div>)}</div>
+      <div className="mt-10 grid gap-x-8 md:grid-cols-3">{study.insights.map(item => <article key={item.title} className="border-t border-teal-600 py-5"><h3 className="font-bold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p></article>)}</div>
     </div></section>
 
     <section id="solution" className="section-space scroll-mt-28"><div className="container-shell">
@@ -57,7 +57,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
       <h2 className="mt-3 max-w-4xl font-[var(--font-manrope)] text-3xl font-bold sm:text-4xl">{study.operatingModel.title}</h2>
       <p className="mt-4 max-w-3xl leading-7 text-slate-300">{study.operatingModel.description}</p>
       <div className="mt-9 [&_li]:border-white/10 [&_li]:bg-white/5 [&_p]:text-slate-200 [&_span]:text-teal-300"><ProcessFlow steps={study.operatingModel.steps} /></div>
-      <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{study.operatingModel.controls.map(item => <article key={item.title} className="rounded-xl border border-white/10 bg-white/5 p-5"><h3 className="font-bold text-teal-300">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{item.text}</p></article>)}</div>
+      <div className="mt-10 grid gap-x-7 md:grid-cols-2 lg:grid-cols-4">{study.operatingModel.controls.map(item => <article key={item.title} className="border-t border-white/20 py-5"><h3 className="font-bold text-teal-300">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{item.text}</p></article>)}</div>
     </div></section>}
 
     <section id="requirements" className="section-space scroll-mt-28 bg-slate-50"><div className="container-shell">
@@ -79,15 +79,15 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
 
     <section id="uat" className="section-space scroll-mt-28"><div className="container-shell">
       <SectionHeader eyebrow="07 · UAT and validation" title="Define how the prototype should be tested" description="These are planned validation scenarios, not claims of production acceptance." />
-      <ol className="mt-8 grid gap-4 md:grid-cols-3">{study.uatScenarios.map((item,index) => <li key={item} className="rounded-2xl border border-slate-200 bg-white p-5"><span className="text-xs font-bold text-teal-700">TEST {String(index + 1).padStart(2,"0")}</span><p className="mt-3 text-sm leading-6 text-slate-700">{item}</p></li>)}</ol>
+      <ol className="mt-8 grid gap-x-8 md:grid-cols-3">{study.uatScenarios.map((item,index) => <li key={item} className="border-t border-slate-300 py-5"><span className="text-xs font-bold text-teal-700">TEST {String(index + 1).padStart(2,"0")}</span><p className="mt-3 text-sm leading-6 text-slate-700">{item}</p></li>)}</ol>
     </div></section>
 
-    {study.ethicalAI && <section className="section-space bg-ink text-white"><div className="container-shell"><SectionHeader eyebrow="Responsible decision support" title="Governance is part of the design" description="The prototype supports human judgement rather than replacing it." /><div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{study.ethicalAI.map(item => <article key={item.title} className="rounded-2xl border border-white/10 p-5"><h3 className="font-bold text-teal-300">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{item.text}</p></article>)}</div></div></section>}
+    {study.ethicalAI && <section className="section-space bg-ink text-white"><div className="container-shell"><SectionHeader eyebrow="Responsible decision support" title="Governance is part of the design" description="The prototype supports human judgement rather than replacing it." /><div className="mt-8 grid gap-x-8 md:grid-cols-2 lg:grid-cols-3">{study.ethicalAI.map(item => <article key={item.title} className="border-t border-white/20 py-5"><h3 className="font-bold text-teal-300">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{item.text}</p></article>)}</div></div></section>}
 
     <section id="outcome" className="section-space scroll-mt-28 bg-slate-50"><div className="container-shell">
       <SectionHeader eyebrow={`08 · ${study.outcomeLabel}`} title="What the work demonstrates" />
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
-        <div className="rounded-2xl bg-ink p-7 text-white"><p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-300">{study.outcomeLabel}</p><ul className="mt-5 space-y-3">{study.impact.map(item => <li key={item} className="flex gap-3 text-sm leading-6 text-slate-200"><CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-teal-300" />{item}</li>)}</ul></div>
+        <div className="border-t-4 border-teal-500 bg-ink p-7 text-white"><p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-300">{study.outcomeLabel}</p><ul className="mt-5 space-y-3">{study.impact.map(item => <li key={item} className="flex gap-3 text-sm leading-6 text-slate-200"><CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-teal-300" />{item}</li>)}</ul></div>
         <div><h3 className="font-[var(--font-manrope)] text-xl font-bold">Lessons learned</h3><ul className="mt-5 space-y-4">{study.lessons.map(item => <li key={item} className="border-l-2 border-slate-300 pl-4 text-sm leading-6 text-slate-700">{item}</li>)}</ul></div>
       </div>
     </div></section>

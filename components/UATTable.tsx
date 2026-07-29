@@ -7,7 +7,7 @@ export interface UATScenario {
 }
 
 export default function UATTable({ scenarios }: { scenarios: UATScenario[] }) {
-  return <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+  return <div className="overflow-x-auto border-y border-slate-200 bg-white">
     <table className="min-w-[980px] w-full text-left text-sm">
       <thead className="bg-ink text-white"><tr>{["ID", "Scenario", "Given", "When", "Then"].map(item => <th key={item} className="px-5 py-4">{item}</th>)}</tr></thead>
       <tbody className="divide-y divide-slate-100">{scenarios.map(item => <tr key={item.id}>

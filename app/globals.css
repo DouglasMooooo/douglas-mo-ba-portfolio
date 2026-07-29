@@ -2,22 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #f5f8f9;
+  --line: #dce4e8;
+}
 html { scroll-behavior: smooth; }
-body { @apply bg-[#fbfcfd] text-ink antialiased; }
+body { @apply bg-white text-ink antialiased; }
 a { @apply transition-colors; }
 ::selection { @apply bg-teal-100 text-teal-900; }
 .skip-link { @apply fixed left-4 top-3 z-[100] -translate-y-20 rounded-lg bg-ink px-4 py-3 text-sm font-bold text-white focus:translate-y-0; }
 
 @layer components {
-  .container-shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
-  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-teal-700; }
-  .section-space { @apply py-16 sm:py-24; }
-  .card { @apply rounded-2xl border border-slate-200 bg-white; }
-  .case-hero { background: #102a33; }
-  .button-primary { @apply inline-flex items-center justify-center rounded-lg bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2; }
-  .button-secondary { @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-ink transition hover:border-teal-700 hover:text-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2; }
-  .snapshot-label { @apply text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500; }
+  .container-shell { @apply mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12; }
+  .eyebrow { @apply text-[11px] font-extrabold uppercase tracking-[0.2em] text-teal-700; }
+  .section-space { @apply py-14 sm:py-20 lg:py-24; }
+  .card { @apply border border-slate-200 bg-white; }
+  .case-hero { background: #0b2f38; }
+  .button-primary { @apply inline-flex min-h-11 items-center justify-center rounded-md bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2; }
+  .button-secondary { @apply inline-flex min-h-11 items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-ink transition hover:border-teal-700 hover:text-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2; }
+  .snapshot-label { @apply text-[10px] font-extrabold uppercase tracking-[0.17em] text-slate-500; }
+  .rule-link { @apply inline-flex items-center border-b-2 border-teal-600 pb-1 text-sm font-bold text-ink transition hover:border-ink hover:text-teal-800; }
+  .evidence-row { @apply border-t border-slate-200 py-5; }
 }
 
 summary::-webkit-details-marker { display: none; }

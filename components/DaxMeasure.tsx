@@ -1,6 +1,6 @@
 export default function DaxMeasure({ title, purpose, code }: { title: string; purpose: string; code: string }) {
-  return <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-    <div className="border-b border-slate-200 px-5 py-4">
+  return <article className="overflow-hidden border-t border-slate-300 bg-white">
+    <div className="border-b border-slate-200 px-1 py-4">
       <p className="snapshot-label">DAX measure</p>
       <h3 className="mt-2 font-bold text-ink">{title}</h3>
       <p className="mt-2 text-sm leading-6 text-slate-600">{purpose}</p>

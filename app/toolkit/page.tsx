@@ -38,13 +38,13 @@ export default function ToolkitPage() {
 
     <section className="section-space"><div className="container-shell">
       <p className="eyebrow">Capability map</p><h2 className="mt-3 max-w-3xl font-[var(--font-manrope)] text-3xl font-bold">From problem framing to controlled delivery</h2>
-      <div className="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-5">{capabilities.map((item,index) => <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-5"><span className="text-xs font-bold text-teal-700">{String(index + 1).padStart(2,"0")}</span><h3 className="mt-4 font-bold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p></article>)}</div>
+      <div className="mt-9 grid gap-x-7 md:grid-cols-2 lg:grid-cols-5">{capabilities.map((item,index) => <article key={item.title} className="border-t border-slate-300 py-5"><span className="text-xs font-bold text-teal-700">{String(index + 1).padStart(2,"0")}</span><h3 className="mt-4 font-bold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p></article>)}</div>
     </div></section>
 
     <section className="section-space border-y border-slate-200 bg-white"><div className="container-shell">
       <p className="eyebrow">Power BI &amp; Data Modelling</p><h2 className="mt-3 max-w-3xl font-[var(--font-manrope)] text-3xl font-bold">Reporting architecture connected to a business decision</h2>
       <p className="mt-4 max-w-3xl leading-7 text-slate-600">A concise capability view showing how raw commercial data becomes governed measures, interactive evidence and management action. The detailed technical implementation sits in the dedicated Power BI case study.</p>
-      <div className="mt-8 flex flex-wrap gap-2">{powerBiCapabilities.map(item => <span key={item} className="rounded-full bg-yellow-50 px-3 py-2 text-xs font-bold text-yellow-900">{item}</span>)}</div>
+      <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3">{powerBiCapabilities.map(item => <span key={item} className="border-b-2 border-[#e1b941] pb-1 text-xs font-bold text-slate-700">{item}</span>)}</div>
       <div className="mt-8"><ProcessFlow steps={powerBiFlow} /></div>
       <Link href="/projects/commercial-performance-power-bi" className="mt-8 inline-flex items-center text-sm font-bold text-teal-700 hover:text-teal-900">View the Power BI case study <ArrowRightIcon className="ml-2 h-4 w-4" /></Link>
     </div></section>
