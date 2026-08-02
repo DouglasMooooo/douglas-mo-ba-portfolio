@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon, ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import type { ProjectSummary } from "@/data/projects";
 
 export default function ProjectCard({ project, featured = false }: { project: ProjectSummary; featured?: boolean }) {
@@ -16,6 +16,10 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
       <div><dt className="snapshot-label">Outcome</dt><dd className="mt-2 text-sm leading-6 text-slate-700">{project.outcome}</dd></div>
     </dl>
     <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">{project.skills.map(skill => <span key={skill} className="text-xs font-semibold text-slate-600">• {skill}</span>)}</div>
-    <Link href={project.href} className="rule-link mt-7 w-fit">View case study <ArrowRightIcon className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+    <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <Link href={project.href} className="rule-link w-fit">View case study <ArrowRightIcon className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+      {project.liveHref && <a href={project.liveHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-bold text-teal-700 hover:text-ink">Live prototype <ArrowTopRightOnSquareIcon className="ml-1.5 h-4 w-4" /></a>}
+      {project.repoHref && <a href={project.repoHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-bold text-slate-600 hover:text-ink">GitHub <ArrowTopRightOnSquareIcon className="ml-1.5 h-4 w-4" /></a>}
+    </div>
   </article>;
 }
