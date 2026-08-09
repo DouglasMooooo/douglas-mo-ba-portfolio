@@ -37,14 +37,14 @@ export const metadata = {
 
 const snapshot = {
   problem: "Management receives transaction-level information but needs governed customer, product, region, account-owner and period views that explain performance and direct attention.",
-  role: "Business Analyst / Power BI Analyst",
+  role: "Business Analyst with Power BI capability",
   domain: "Commercial performance, sales, profitability and customer retention",
-  tools: ["Power BI", "Power Query", "DAX", "Excel"],
-  deliverables: ["Power Query transformation layer", "Star-schema semantic model", "KPI framework", "Executive dashboard concept", "Customer risk analysis", "Product and margin analysis", "Exception reporting", "Drill-through pages", "UAT scenarios"],
+  tools: ["Power BI report design", "Power Query logic", "DAX definitions", "Excel"],
+  deliverables: ["Power Query transformation design", "Star-schema semantic model", "KPI framework", "Executive dashboard concept", "Customer risk analysis", "Product and margin analysis", "Exception reporting", "Drill-through specifications", "UAT scenarios"],
   outcomeLabel: "Expected impact" as const,
-  impact: ["Expected improvement in reporting consistency, commercial visibility and management prioritisation"],
-  projectType: "Portfolio case study using synthetic and anonymised commercial data",
-  dataStatus: "Synthetic and anonymised commercial data; no production deployment claimed",
+  impact: ["A reviewable report design showing how governed commercial data could support consistent KPIs, exception visibility and management prioritisation"],
+  projectType: "Power BI report-design case study",
+  dataStatus: "Synthetic and anonymised commercial data; no implemented PBIX report or production deployment claimed",
 };
 
 const businessQuestions = [
@@ -68,11 +68,11 @@ export default function CommercialPowerBiPage() {
   return <>
     <section className="case-hero text-white"><div className="container-shell py-14 sm:py-20">
       <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-white"><ArrowLeftIcon className="h-4 w-4" />All projects</Link>
-      <p className="mt-10 text-xs font-bold uppercase tracking-[0.18em] text-yellow-300">Power BI Case Study · Commercial analytics</p>
+      <p className="mt-10 text-xs font-bold uppercase tracking-[0.18em] text-yellow-300">Power BI Design Case · Commercial analytics</p>
       <h1 className="mt-4 max-w-5xl font-[var(--font-manrope)] text-4xl font-bold tracking-tight sm:text-6xl">Commercial Performance & Revenue Risk Dashboard</h1>
-      <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-300">A Power BI decision-support prototype for revenue, margin, customer risk and management action.</p>
+      <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-300">A commercial reporting design that connects business requirements, transformation logic, a star schema, governed DAX measures and proposed decision views.</p>
       <div className="mt-7 flex flex-wrap gap-2">{["Power BI","Power Query","DAX","Data Modelling","Commercial Analytics"].map(item => <span key={item} className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-slate-200">{item}</span>)}</div>
-      <p className="mt-7 inline-flex max-w-3xl rounded-xl border border-amber-300/30 bg-amber-300/10 px-4 py-3 text-sm leading-6 text-amber-100">This prototype demonstrates Power BI and commercial analytics capability using synthetic data. It is not presented as a deployed production BI solution.</p>
+      <p className="mt-7 inline-flex max-w-3xl rounded-xl border border-amber-300/30 bg-amber-300/10 px-4 py-3 text-sm leading-6 text-amber-100">Dashboard design concept · not an implemented PBIX report. The current evidence covers requirements, transformation logic, model design, DAX definitions, page specifications and UAT using synthetic data.</p>
     </div></section>
 
     <nav aria-label="Case study sections" className="sticky top-[73px] z-30 hidden border-y border-slate-200 bg-white/95 backdrop-blur lg:block"><div className="container-shell flex gap-6 overflow-x-auto py-3 text-xs font-bold text-slate-600">
@@ -83,6 +83,7 @@ export default function CommercialPowerBiPage() {
 
     <section id="problem" className="section-space scroll-mt-28"><div className="container-shell">
       <DisclaimerBanner />
+      <div className="mt-8 grid gap-5 md:grid-cols-2"><article className="border-t-2 border-teal-600 pt-5"><p className="snapshot-label text-teal-700">Current evidence</p><p className="mt-3 text-sm leading-6 text-slate-700">Business requirements, Power Query logic, star-schema design, DAX definitions, customer-risk rules, four proposed report pages, drill-through behaviour and UAT scenarios.</p></article><article className="border-t-2 border-amber-500 pt-5"><p className="snapshot-label text-amber-700">Not currently evidenced</p><p className="mt-3 text-sm leading-6 text-slate-700">A completed PBIX file, genuine Power BI screenshots, published workspace, scheduled refresh or production adoption. No HTML visual is presented as a real Power BI report.</p></article></div>
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <SectionHeading eyebrow="Business problem" title="Transaction detail exists. Decision structure does not." text="Management needs to move from order lines to comparable customer, product, region, account-owner and monthly performance views. The design connects those levels through governed measures and drillable evidence." />
         <div className="grid gap-3 sm:grid-cols-2">{businessQuestions.map((question,index) => <article key={question} className="rounded-xl border border-slate-200 bg-white p-5"><span className="text-xs font-bold text-teal-700">Q{String(index + 1).padStart(2,"0")}</span><p className="mt-3 text-sm font-semibold leading-6 text-slate-800">{question}</p></article>)}</div>
@@ -96,7 +97,7 @@ export default function CommercialPowerBiPage() {
     </div></section>
 
     <section id="power-query" className="section-space scroll-mt-28"><div className="container-shell">
-      <SectionHeading eyebrow="Data preparation with Power Query" title="Apply the same controls at every refresh." text="I used Power Query as a repeatable transformation layer so data-quality checks are applied consistently at refresh rather than manually repeated before each report. Invalid or incomplete rows are surfaced as exceptions instead of silently deleted." />
+      <SectionHeading eyebrow="Power Query transformation design" title="Apply the same controls at every refresh." text="I designed a repeatable Power Query transformation layer so data-quality checks can be applied consistently at refresh rather than manually repeated before each report. Invalid or incomplete rows are specified as exceptions instead of being silently deleted." />
       <div className="mt-10"><ProcessFlow steps={powerQuerySteps} /></div>
       <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{powerQueryControls.map(item => <div key={item} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4"><CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" /><p className="text-sm leading-6 text-slate-700">{item}</p></div>)}</div>
       <p className="mt-6 rounded-xl bg-amber-50 p-5 text-sm leading-6 text-amber-950"><strong>Prototype boundary:</strong> the transformation workflow and checks are designed for a Power BI case study. No automatic enterprise refresh pipeline or production data connection is claimed.</p>

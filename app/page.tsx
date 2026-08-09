@@ -1,10 +1,10 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import {
   ArrowRightIcon,
   ArrowsRightLeftIcon,
   BriefcaseIcon,
   CalculatorIcon,
-  ChartBarSquareIcon,
   CheckBadgeIcon,
   CircleStackIcon,
   ClipboardDocumentListIcon,
@@ -19,9 +19,9 @@ import {
 } from "@heroicons/react/24/outline";
 import ContactCTA from "@/components/ContactCTA";
 
-export const metadata = {
-  title: "Business Analyst connecting operations, finance and data",
-  description: "Douglas Mo connects operations, finance and data through workflow improvement, information-quality controls, requirements and decision-ready reporting.",
+export const metadata: Metadata = {
+  title: { absolute: "Douglas Mo | Business Analyst Portfolio" },
+  description: "Business Analyst portfolio showcasing business systems, process improvement, warehouse operations, Power BI, SQL, UAT and commercial analytics projects.",
 };
 
 const deliverySteps = [
@@ -33,10 +33,10 @@ const deliverySteps = [
 ];
 
 const wmsEvidence = [
-  { label: "Process & workflow", text: "Current and target-state design", icon: ArrowsRightLeftIcon },
-  { label: "Data & controls", text: "Ledger, rules and exceptions", icon: CircleStackIcon },
-  { label: "Requirements", text: "Stories and acceptance criteria", icon: ClipboardDocumentListIcon },
-  { label: "Validation", text: "Traceability and UAT scenarios", icon: CheckBadgeIcon },
+  { label: "Process redesign", text: "AS-IS analysis and target-state workflows", icon: ArrowsRightLeftIcon },
+  { label: "Inventory controls", text: "Physical, Frozen, Available and ledger rules", icon: CircleStackIcon },
+  { label: "Requirements", text: "Business rules, stories and acceptance criteria", icon: ClipboardDocumentListIcon },
+  { label: "Working prototype", text: "Browser-based workflows and UAT evidence", icon: CheckBadgeIcon },
 ];
 
 const powerBiEvidence = [
@@ -44,15 +44,6 @@ const powerBiEvidence = [
   { label: "Data model", text: "Star schema and relationships", icon: CircleStackIcon },
   { label: "DAX", text: "Governed measures and variance", icon: CalculatorIcon },
   { label: "Decision views", text: "Exceptions and drill-through", icon: PresentationChartLineIcon },
-];
-
-const selectedEvidence = [
-  ["01", "Problem", "Clarify the business problem and decision."],
-  ["02", "Requirements", "Define behaviour, rules and quality."],
-  ["03", "Data & analysis", "Structure evidence and test logic."],
-  ["04", "Design", "Connect workflow, controls and reporting."],
-  ["05", "Validation", "Prepare acceptance criteria and UAT."],
-  ["06", "Decision support", "Make ownership and next action visible."],
 ];
 
 function EvidenceGrid({ items }: { items: typeof wmsEvidence }) {
@@ -107,7 +98,8 @@ export default function Home() {
           <div className="pb-8 lg:border-r lg:border-slate-200 lg:pb-0 lg:pr-12">
             <p className="eyebrow">01 · Business Systems / BA</p>
             <h2 className="mt-4 max-w-xl font-[var(--font-manrope)] text-3xl font-bold leading-tight">Lightweight WMS & Aftersales Inventory Control</h2>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600">A business-systems prototype showing how I redesign workflow, define operational controls and translate warehouse problems into requirements and testable logic.</p>
+            <p className="mt-4 max-w-xl text-sm font-semibold text-teal-800">My role: Business Analyst &amp; Prototype Product Owner</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">Designed target-state workflows, requirements, transaction controls, inventory logic, exception management, UAT and a working browser-based WMS prototype.</p>
             <Link href="/projects/excel-warehouse-control" className="rule-link mt-6">View case study <ArrowRightIcon className="ml-2 h-4 w-4" /></Link>
           </div>
           <div className="lg:pl-1">
@@ -120,7 +112,7 @@ export default function Home() {
           <div className="pb-8 lg:border-r lg:border-slate-200 lg:pb-0 lg:pr-12">
             <p className="eyebrow">02 · Power BI / Analytics</p>
             <h2 className="mt-4 max-w-xl font-[var(--font-manrope)] text-3xl font-bold leading-tight">Commercial Performance & Revenue Risk Dashboard</h2>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600">A Power BI decision-support prototype connecting transformation, governed measures, commercial exceptions and management action using synthetic data.</p>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600">A Power BI report-design case connecting transformation logic, governed measures, commercial exceptions and management action using synthetic data. Dashboard visuals are explicitly presented as concepts until genuine PBIX screenshots are available.</p>
             <Link href="/projects/commercial-performance-power-bi" className="rule-link mt-6">View case study <ArrowRightIcon className="ml-2 h-4 w-4" /></Link>
           </div>
           <div className="lg:pl-1">
@@ -138,7 +130,7 @@ export default function Home() {
             <p className="eyebrow">Recruiter snapshot</p>
             <p className="mt-2 text-sm text-slate-600">Quick facts for role fit.</p>
           </div>
-          <div className="flex gap-3 md:border-l md:border-slate-300 md:pl-6"><BriefcaseIcon className="h-6 w-6 shrink-0 text-teal-700" /><div><p className="snapshot-label">Role</p><p className="mt-1 text-sm font-semibold">Business / Power BI Analyst</p></div></div>
+          <div className="flex gap-3 md:border-l md:border-slate-300 md:pl-6"><BriefcaseIcon className="h-6 w-6 shrink-0 text-teal-700" /><div><p className="snapshot-label">Primary positioning</p><p className="mt-1 text-sm font-semibold">Business Analyst / Business Systems Analyst</p></div></div>
           <div className="flex gap-3 md:border-l md:border-slate-300 md:pl-6"><MapPinIcon className="h-6 w-6 shrink-0 text-teal-700" /><div><p className="snapshot-label">Location</p><p className="mt-1 text-sm font-semibold">Sydney, Australia</p></div></div>
           <div className="flex gap-3 md:border-l md:border-slate-300 md:pl-6"><IdentificationIcon className="h-6 w-6 shrink-0 text-teal-700" /><div><p className="snapshot-label">Work status</p><p className="mt-1 text-sm font-semibold">Temporary Graduate visa (subclass 485)</p></div></div>
           <a href="/Douglas-Mo-Resume.pdf" download className="button-primary whitespace-nowrap"><DocumentArrowDownIcon className="mr-2 h-5 w-5" />Resume</a>
@@ -146,26 +138,6 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="section-space bg-white">
-      <div className="container-shell">
-        <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
-          <div><p className="eyebrow">Selected evidence</p><h2 className="mt-3 font-[var(--font-manrope)] text-3xl font-bold">A consistent delivery pattern across domains</h2></div>
-          <Link href="/toolkit" className="rule-link">View toolkit <ArrowRightIcon className="ml-2 h-4 w-4" /></Link>
-        </div>
-        <ol className="grid md:grid-cols-3 xl:grid-cols-6">
-          {selectedEvidence.map(([number, title, text]) => <li key={number} className="border-b border-slate-200 py-6 md:border-r md:px-5 md:first:pl-0 xl:border-b-0 xl:last:border-r-0">
-            <span className="text-xs font-extrabold text-teal-700">{number}</span>
-            <h3 className="mt-2 text-sm font-bold">{title}</h3>
-            <p className="mt-2 text-xs leading-5 text-slate-500">{text}</p>
-          </li>)}
-        </ol>
-        <div className="mt-10 grid gap-5 border-t border-slate-200 pt-8 sm:grid-cols-3">
-          <div className="flex gap-3"><ChartBarSquareIcon className="h-6 w-6 shrink-0 text-teal-700" /><p className="text-sm leading-6 text-slate-600"><strong className="block text-ink">Decision-led analysis</strong>Tools follow the business question.</p></div>
-          <div className="flex gap-3"><CircleStackIcon className="h-6 w-6 shrink-0 text-teal-700" /><p className="text-sm leading-6 text-slate-600"><strong className="block text-ink">Governed information</strong>Definitions and controls remain visible.</p></div>
-          <div className="flex gap-3"><CheckBadgeIcon className="h-6 w-6 shrink-0 text-teal-700" /><p className="text-sm leading-6 text-slate-600"><strong className="block text-ink">Testable delivery</strong>Requirements connect to acceptance and UAT.</p></div>
-        </div>
-      </div>
-    </section>
     <ContactCTA />
   </>;
 }

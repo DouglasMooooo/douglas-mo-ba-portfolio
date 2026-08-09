@@ -116,7 +116,7 @@ export const communicationReplacements = [
 export const informationQuality = [
   { title: "Completeness", items: ["Required fields vary by workflow and status.", "Preparation requires exact SN evidence for serial-tracked products.", "Missing references remain visible exceptions rather than silent gaps."] },
   { title: "Validity", items: ["SKU, warehouse and location must match controlled master data.", "Quantity and serial count must match the required order quantity.", "State transitions reject invalid evidence."] },
-  { title: "Consistency", items: ["Preparation preserves Physical and increases Frozen.", "Dispatch reduces Physical and Frozen.", "The same status definitions support operations and reporting."] },
+  { title: "Consistency", items: ["Prepared does not change Physical Stock. It increases Frozen Stock and reduces Available Stock.", "Dispatch reduces Physical and releases the matching Frozen quantity.", "Available Stock always equals Physical Stock minus Frozen Stock across operational and reporting views."] },
   { title: "Uniqueness", items: ["Duplicate SN assignment is rejected.", "One operation ID groups related ledger and audit evidence.", "Business references remain traceable across workflows."] },
   { title: "Timeliness", items: ["Ageing queues surface unresolved preparation, ERP and repair work.", "Exceptions support proposed escalation thresholds.", "Users act from current status rather than stale email threads."] },
   { title: "Traceability", items: ["Retain SH, Pickup Code, Transfer ID and source operation.", "Link SN, product, location and condition changes.", "Adjustments require reason, actor and audit evidence."] },
@@ -135,7 +135,7 @@ export const traceabilityChain: [string, string][] = [
   ["Business problem", "Staff repeatedly ask whether replacement units have been prepared, collected and returned."],
   ["Business requirement", "The business needs visible status across the replacement-and-return journey."],
   ["Functional requirement", "The WMS must link preparation, dispatch and faulty receiving to the same business references."],
-  ["Business rule", "Preparation creates Frozen stock; dispatch reduces Physical and Frozen; unresolved returns remain exceptions."],
+  ["Business rule", "Prepared leaves Physical unchanged, increases Frozen and reduces Available. Dispatch reduces Physical and releases the matching Frozen quantity; unresolved returns remain exceptions."],
   ["User story", "As an aftersales coordinator, I want to see unresolved faulty-unit returns so that I can follow up the right cases."],
   ["Acceptance criterion", "An expected return without a matching receiving event appears in the exception view."],
   ["UAT test", "Create the outbound event, verify the open exception, then receive the matching SN and verify closure."],
@@ -147,26 +147,28 @@ export interface ExceptionRule {
   trigger: string;
   owner: string;
   action: string;
+  targetResponse: string;
+  escalation: string;
   evidence: string;
 }
 
 export const exceptionRules: ExceptionRule[] = [
-  { exception: "Invalid or unknown SN", trigger: "Serial is absent or not eligible for the workflow", owner: "Warehouse operator", action: "Correct the scan or route for review", evidence: "Validated SN or documented exception" },
-  { exception: "Wrong SKU or location", trigger: "Serial/product/location conflicts with the order or master data", owner: "Warehouse supervisor", action: "Verify physical stock and master data", evidence: "Corrected authoritative record" },
-  { exception: "Duplicate SN assignment", trigger: "Serial is already reserved, outbound or in another open movement", owner: "Inventory controller", action: "Resolve the conflicting operation", evidence: "One active assignment" },
-  { exception: "Missing ERP reference", trigger: "Workflow requires an SH or transfer reference that cannot be resolved", owner: "Requesting operations team", action: "Provide or validate the reference", evidence: "Valid linked business reference" },
-  { exception: "Insufficient available inventory", trigger: "Requested quantity exceeds Physical minus Frozen", owner: "Warehouse coordinator", action: "Change source stock or escalate shortage", evidence: "Valid reservation or approved exception" },
-  { exception: "ERP sync failure", trigger: "Queued adapter action returns failed or retry status", owner: "IT integration owner", action: "Retry or investigate without reversing physical evidence", evidence: "Synced job or approved reconciliation" },
-  { exception: "Faulty unit unresolved", trigger: "Original SH/replacement history cannot be resolved from SN", owner: "Aftersales coordinator", action: "Review only the unresolved row", evidence: "Linked history or approved manual classification" },
-  { exception: "Transfer receipt mismatch", trigger: "Destination receipt differs from dispatched serial set", owner: "Destination warehouse supervisor", action: "Recount and resolve the difference", evidence: "Matched receipt or documented variance" },
-  { exception: "Inventory reconciliation issue", trigger: "Balance view does not reconcile to controlled ledger", owner: "Inventory controller", action: "Trace operation IDs and authorised adjustments", evidence: "Reconciled balance and audit trail" },
-  { exception: "Historical baseline unavailable", trigger: "Reliable opening ledger is not available for the reporting period", owner: "Reporting owner", action: "Show unavailable instead of inventing a trend", evidence: "Validated baseline or explicit unavailable state" },
+  { exception: "Invalid or unknown SN", trigger: "Serial is absent or not eligible for the workflow", owner: "Warehouse operator", action: "Correct the scan or route for review", targetResponse: "Same day · proposed SLA", escalation: "Still unresolved at shift handover", evidence: "Validated SN or documented exception" },
+  { exception: "Wrong SKU or location", trigger: "Serial/product/location conflicts with the order or master data", owner: "Warehouse supervisor", action: "Verify physical stock and master data", targetResponse: "Same day · proposed SLA", escalation: "Dispatch or receipt is blocked", evidence: "Corrected authoritative record" },
+  { exception: "Duplicate SN assignment", trigger: "Serial is already reserved, outbound or in another open movement", owner: "Inventory controller", action: "Resolve the conflicting operation", targetResponse: "Same day · proposed SLA", escalation: "A second operation remains blocked", evidence: "One active assignment" },
+  { exception: "Missing ERP reference", trigger: "Workflow requires an SH or transfer reference that cannot be resolved", owner: "Requesting operations team", action: "Provide or validate the reference", targetResponse: "Next business day · proposed SLA", escalation: "Open beyond configurable threshold", evidence: "Valid linked business reference" },
+  { exception: "Insufficient available inventory", trigger: "Requested quantity exceeds Physical minus Frozen", owner: "Warehouse coordinator", action: "Change source stock or escalate shortage", targetResponse: "Same day · proposed SLA", escalation: "Customer commitment is at risk", evidence: "Valid reservation or approved exception" },
+  { exception: "ERP sync failure", trigger: "Queued adapter action returns failed or retry status", owner: "IT integration owner", action: "Retry or investigate without reversing physical evidence", targetResponse: "Configurable threshold", escalation: "Retry limit reached", evidence: "Synced job or approved reconciliation" },
+  { exception: "Faulty unit unresolved", trigger: "Original SH/replacement history cannot be resolved from SN", owner: "Aftersales coordinator", action: "Review only the unresolved row", targetResponse: "Next business day · proposed SLA", escalation: "Age exceeds configurable threshold", evidence: "Linked history or approved manual classification" },
+  { exception: "Transfer receipt mismatch", trigger: "Destination receipt differs from dispatched serial set", owner: "Destination warehouse supervisor", action: "Recount and resolve the difference", targetResponse: "Same day · proposed SLA", escalation: "Mismatch remains after recount", evidence: "Matched receipt or documented variance" },
+  { exception: "Inventory reconciliation issue", trigger: "Balance view does not reconcile to controlled ledger", owner: "Inventory controller", action: "Trace operation IDs and authorised adjustments", targetResponse: "Next business day · proposed SLA", escalation: "Difference remains unexplained", evidence: "Reconciled balance and audit trail" },
+  { exception: "Historical baseline unavailable", trigger: "Reliable opening ledger is not available for the reporting period", owner: "Reporting owner", action: "Show unavailable instead of inventing a trend", targetResponse: "Before report release", escalation: "Metric is requested without a valid baseline", evidence: "Validated baseline or explicit unavailable state" },
 ];
 
 export const inventoryRules = [
   ["Opening / Inbound", "Increase Physical at the confirmed destination location."],
-  ["Preparation", "Confirm selected stock and SN evidence; Physical stays unchanged while Frozen increases."],
-  ["Confirm Dispatch", "Decrease Physical and Frozen; assigned SN status becomes Outbound."],
+  ["Prepared", "Physical Stock stays unchanged. Frozen Stock increases and Available Stock decreases by the prepared quantity."],
+  ["Confirm Dispatch", "Physical Stock decreases and the matching Frozen quantity is released; assigned SN status becomes Outbound."],
   ["Faulty Receiving", "Add the returned unit to Repair condition at the confirmed repair location."],
   ["Transfer Dispatch", "Move quantity from Physical/Frozen into In Transit under one Transfer ID."],
   ["Transfer Receipt", "Remove In Transit and increase Physical at the destination location."],
@@ -189,7 +191,7 @@ export const uatScenarios = [
   "Duplicate SN is rejected.",
   "Incomplete SN quantity prevents preparation confirmation.",
   "Valid location and exact SN set complete preparation atomically.",
-  "Preparation leaves Physical unchanged and increases Frozen.",
+  "Prepared leaves Physical unchanged, increases Frozen and reduces Available by the same quantity.",
   "Completed preparation automatically enters Awaiting Pickup.",
   "Awaiting Pickup shows assigned SN as read-only evidence.",
   "Confirm Dispatch reuses assigned SN without rescanning.",
