@@ -15,17 +15,13 @@ export const metadata = {
   description: "Business analysis capability across workflow design, business rules, traceability, information quality, reconciliation, exception ownership, KPI governance, UAT and implementation planning.",
 };
 
-const capabilities = [
-  {title:"Workflow analysis",text:"Map hand-offs, clarification loops, re-entry, delays and control points before proposing a future state."},
-  {title:"Business rules",text:"Turn operating expectations into explicit actions, conditions, field requirements and status effects."},
-  {title:"Requirements traceability",text:"Connect business problems to requirements, stories, acceptance criteria, UAT tests and operational KPIs."},
-  {title:"Information-quality controls",text:"Define completeness, validity, consistency, uniqueness and timeliness at field and workflow level."},
-  {title:"Reconciliation",text:"Compare transaction, operational and reporting totals with traceable variance explanations."},
-  {title:"Exception management",text:"Define triggers, priority, ownership, response targets, escalation and closure evidence."},
-  {title:"KPI governance",text:"Document calculation, source, filter context, owner, frequency and decision supported."},
-  {title:"UAT",text:"Test positive, negative, boundary, reconciliation and workflow-closure scenarios."},
-  {title:"Process ownership",text:"Make responsibility and decision rights visible across cross-functional hand-offs."},
-  {title:"Implementation planning",text:"Sequence prototype validation, data preparation, change readiness, SOPs and system integration."},
+const workflowStages = [
+  {title:"Discover",focus:"Understand the work before proposing change.",items:["Stakeholder interviews","Process observation","Pain-point analysis","Current-state mapping"]},
+  {title:"Define",focus:"Turn ambiguity into agreed, testable language.",items:["Requirements","Business rules","User stories","Acceptance criteria","Data definitions"]},
+  {title:"Design",focus:"Connect workflow, information and control decisions.",items:["TO-BE workflows","Information models","Operational controls","Exception handling"]},
+  {title:"Validate",focus:"Test the happy path, boundaries and failure states.",items:["UAT","Reconciliation","Edge cases","Data-quality testing"]},
+  {title:"Analyse",focus:"Use the right tool for the business question.",items:["SQL","Excel","Power BI","Python"]},
+  {title:"Deliver",focus:"Make the solution usable and reviewable.",items:["Documentation","Process guides","Dashboards","Prototype solutions"]},
 ];
 
 const implementationSteps = ["Confirm scope and owners","Map current workflow","Define requirements and rules","Prepare data and prototype","Run planned UAT","Assess change readiness","Prioritise implementation roadmap","Monitor exceptions and adoption"];
@@ -37,8 +33,8 @@ export default function ToolkitPage() {
     <section className="case-hero text-white"><div className="container-shell py-14 sm:py-20"><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">Business analysis toolkit</p><h1 className="mt-4 max-w-4xl font-[var(--font-manrope)] text-4xl font-bold sm:text-6xl">Methods for making workflow and information reliable.</h1><p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">A capability-led toolkit for analysing work, defining controls and making proposed change testable. Technical examples remain supporting evidence, not the centre of the portfolio.</p></div></section>
 
     <section className="section-space"><div className="container-shell">
-      <p className="eyebrow">Capability map</p><h2 className="mt-3 max-w-3xl font-[var(--font-manrope)] text-3xl font-bold">From problem framing to controlled delivery</h2>
-      <div className="mt-9 grid gap-x-7 md:grid-cols-2 lg:grid-cols-5">{capabilities.map((item,index) => <article key={item.title} className="border-t border-slate-300 py-5"><span className="text-xs font-bold text-teal-700">{String(index + 1).padStart(2,"0")}</span><h3 className="mt-4 font-bold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p></article>)}</div>
+      <p className="eyebrow">How I work as a BA</p><h2 className="mt-3 max-w-3xl font-[var(--font-manrope)] text-3xl font-bold">From discovery to evidence-backed delivery</h2>
+      <div className="mt-9 grid gap-x-8 md:grid-cols-2 xl:grid-cols-3">{workflowStages.map((stage,index) => <article key={stage.title} className="border-t border-slate-300 py-6"><span className="text-xs font-bold text-teal-700">{String(index + 1).padStart(2,"0")}</span><h3 className="mt-3 font-[var(--font-manrope)] text-xl font-bold">{stage.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{stage.focus}</p><ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">{stage.items.map(item => <li key={item} className="border-b border-slate-300 pb-1 text-xs font-semibold text-slate-700">{item}</li>)}</ul></article>)}</div>
     </div></section>
 
     <section className="section-space border-y border-slate-200 bg-white"><div className="container-shell">

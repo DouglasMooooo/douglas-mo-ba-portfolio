@@ -18,7 +18,6 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
     <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">{project.skills.map(skill => <span key={skill} className="text-xs font-semibold text-slate-600">• {skill}</span>)}</div>
     <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
       <Link href={project.href} className="rule-link w-fit">View case study <ArrowRightIcon className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
-      {project.liveHref && <a href={project.liveHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-bold text-teal-700 hover:text-ink">Live prototype <ArrowTopRightOnSquareIcon className="ml-1.5 h-4 w-4" /></a>}
       {project.repoHref && <a href={project.repoHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-bold text-slate-600 hover:text-ink">GitHub <ArrowTopRightOnSquareIcon className="ml-1.5 h-4 w-4" /></a>}
     </div>
   </article>;

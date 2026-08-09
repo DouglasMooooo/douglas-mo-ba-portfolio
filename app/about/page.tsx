@@ -2,7 +2,7 @@ import ContactCTA from "@/components/ContactCTA";
 
 export const metadata = {
   title: "About",
-  description: "Douglas Mo's career journey from financial accounting and commercial operations to business analytics, AI workflows and warehouse process improvement.",
+  description: "Douglas Mo's path from accounting and commercial operations to warehouse process improvement, business systems and business analysis.",
 };
 
 const journey = [
@@ -10,6 +10,7 @@ const journey = [
   ["Commercial operations", "Overseas finance and commercial work strengthened my ability to connect management reporting, stakeholders and operational follow-up."],
   ["Business analytics", "My postgraduate study helps me translate operating problems into requirements, data logic, reporting and implementation plans."],
   ["Warehouse and process improvement", "Current warehouse exposure helps me test proposed workflows against real constraints, hand-offs, exceptions and information gaps."],
+  ["Business systems and BA", "I bring those perspectives together to define workflows, controls, requirements, prototypes and practical validation plans."],
 ];
 
 const experience = [
@@ -21,7 +22,7 @@ const experience = [
 
 const outcomes = [
   ["Forecasting", "Improved reported forecasting accuracy from 70% to 94% through structured analysis and reporting improvements."],
-  ["Revenue risk", "Identified approximately AUD 1.8 million in revenue at risk through analytical reporting."],
+  ["Revenue risk", "Identified approximately USD 1.8 million in revenue at risk through analytical reporting."],
   ["Commercial performance", "Improved reported promotional ROI from 8% to 23% through commercial performance analysis."],
   ["Customer retention", "Improved reported customer retention from 78% to 84% through monitoring and stakeholder follow-up."],
 ];
@@ -30,16 +31,16 @@ const sections = [
   ["What I bring", ["Finance and operational context","Requirements and business rules","Process mapping and gap analysis","Power Query, star-schema modelling, DAX and SQL","KPI governance, reporting prototypes and UAT"]],
   ["How I work", ["Start with the business problem","Clarify definitions and ownership","Separate evidence from assumptions","Make requirements testable","Label prototypes and expected impact honestly"]],
   ["Business domains", ["Warehouse and aftersales","Inventory and replenishment","Commercial and sales reporting","Finance and decision controls","AI-enabled workflow support"]],
-  ["Tools", ["Excel and Google Sheets","Power BI, Power Query and DAX","Star-schema modelling and KPI governance","SQL and Python","Miro and Lucidchart","Jira-style stories, requirements and UAT artefacts"]],
+  ["Supporting tools", ["Excel and Power BI for controlled analysis and reporting","SQL and Python for data investigation","Process-mapping and delivery tools for requirements, UAT and handover"]],
 ];
 
 export default function AboutPage() {
   return <>
-    <section className="case-hero text-white"><div className="container-shell py-14 sm:py-20"><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">About</p><h1 className="mt-4 max-w-4xl font-[var(--font-manrope)] text-4xl font-bold sm:text-6xl">I connect the number to the process behind it.</h1><p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">My background spans financial accounting, overseas commercial operations, business analytics, AI-supported workflows and warehouse processes. It helps me connect reconciliation and controls with real workflow constraints, requirements, information quality and implementation planning.</p></div></section>
+    <section className="case-hero text-white"><div className="container-shell py-14 sm:py-20"><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">About</p><h1 className="mt-4 max-w-4xl font-[var(--font-manrope)] text-4xl font-bold sm:text-6xl">I connect the number to the process behind it.</h1><p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">My background across accounting, commercial operations and warehouse execution helps me translate operational problems into structured requirements, controls and data-driven solutions. My strength is understanding how finance, operations, data, process and systems connect—not treating Power BI or SQL as the outcome by themselves.</p></div></section>
 
     <section className="section-space"><div className="container-shell">
       <p className="eyebrow">Career journey</p><h2 className="mt-3 font-[var(--font-manrope)] text-3xl font-bold">From financial control to operational change</h2>
-      <div className="mt-10 grid border-y border-slate-200 lg:grid-cols-4">{journey.map(([title,text],index) => <article key={title} className="border-b border-slate-200 py-6 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0"><span className="text-xs font-bold text-teal-700">0{index + 1}</span><h3 className="mt-4 font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></article>)}</div>
+      <div className="mt-10 grid border-y border-slate-200 md:grid-cols-2 xl:grid-cols-5">{journey.map(([title,text],index) => <article key={title} className="border-b border-slate-200 py-6 md:px-6 md:odd:border-r xl:border-b-0 xl:border-r xl:first:pl-0 xl:last:border-r-0"><span className="text-xs font-bold text-teal-700">0{index + 1}</span><h3 className="mt-4 font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></article>)}</div>
     </div></section>
 
     <section className="section-space bg-slate-50"><div className="container-shell">

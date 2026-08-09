@@ -10,21 +10,21 @@ const manrope = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-manrop
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://douglas-mo-ba-portfolio.vercel.app"),
-  title: { default: "Douglas Mo | Business Analyst", template: "%s | Douglas Mo" },
-  description: "Business Analyst connecting operations, finance and data through workflow improvement, reliable information, requirements and decision-ready reporting.",
+  title: { default: "Douglas Mo | Business Analyst Portfolio", template: "%s | Douglas Mo" },
+  description: "Business Analyst portfolio showcasing business systems, process improvement, warehouse operations, Power BI, SQL, UAT and commercial analytics projects.",
   openGraph: {
     type: "website",
     locale: "en_AU",
     siteName: "Douglas Mo · Business Analyst",
-    title: "Douglas Mo | Business Analyst",
-    description: "Connecting operations, finance and data through workflow improvement, reliable information and decision-ready reporting.",
+    title: "Douglas Mo | Business Analyst Portfolio",
+    description: "Business systems, process improvement, warehouse operations, Power BI, SQL, UAT and commercial analytics case studies.",
     url: "https://douglas-mo-ba-portfolio.vercel.app",
     images: [{ url: "/douglas-mo-portfolio-og.png", width: 1728, height: 909, alt: "Douglas Mo — Business Analyst connecting operations, finance and data" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Douglas Mo | Business Analyst",
-    description: "Connecting operations, finance and data.",
+    title: "Douglas Mo | Business Analyst Portfolio",
+    description: "Business systems, process improvement and data-led decision support.",
     images: ["/douglas-mo-portfolio-og.png"],
   },
 };

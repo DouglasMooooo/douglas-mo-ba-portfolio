@@ -24,7 +24,7 @@ export default function Navbar() {
         <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
           {links.map(([label, href]) => {
             const active = pathname === href || (href !== "/" && pathname.startsWith(href));
-            return <Link key={href} href={href} className={`border-b-2 py-2 text-sm font-semibold transition ${active ? "border-teal-600 text-ink" : "border-transparent text-slate-600 hover:border-slate-300 hover:text-ink"}`}>{label}</Link>;
+            return <Link key={href} href={href} aria-current={active ? "page" : undefined} className={`border-b-2 py-2 text-sm font-semibold transition ${active ? "border-teal-600 text-ink" : "border-transparent text-slate-600 hover:border-slate-300 hover:text-ink"}`}>{label}</Link>;
           })}
           <a href="/Douglas-Mo-Resume.pdf" download className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-800">
             <DocumentArrowDownIcon className="h-4 w-4" />

@@ -39,7 +39,6 @@ import {
   uatScenarios,
 } from "@/data/wmsContent";
 
-const livePrototype = "https://syd-wms-preview-owgx71xjg-douglas-mos-projects.vercel.app/";
 const githubRepository = "https://github.com/DouglasMooooo/lightweight-multi-warehouse-wms";
 
 export const metadata: Metadata = {
@@ -55,7 +54,7 @@ export const metadata: Metadata = {
 
 const snapshot = {
   problem: "Repeated entry across email, spreadsheets, WMS and ERP created avoidable manual touchpoints, weak workflow visibility and inconsistent inventory and serial-number traceability.",
-  role: "Business Analyst and prototype product owner",
+  role: "Business Analyst & Prototype Product Owner",
   domain: "Warehouse operations, inventory control, aftersales and ERP-facing process design",
   tools: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Vercel", "Process mapping", "Business rules", "Data modelling", "UAT", "GitHub"],
   deliverables: ["AS-IS and TO-BE workflow design", "Working multi-warehouse WMS prototype", "Inventory and SN data model", "Exception and audit controls", "UAT and test evidence", "Director demo and IT handover"],
@@ -101,9 +100,17 @@ export default function ExcelWarehouseControlPage() {
       <p className="mt-10 text-xs font-bold uppercase tracking-[0.18em] text-teal-300">Flagship BA case study · Warehouse and aftersales</p>
       <h1 className="mt-4 max-w-5xl font-[var(--font-manrope)] text-4xl font-bold tracking-tight sm:text-6xl">Lightweight WMS &amp; Aftersales Inventory Control</h1>
       <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-200">A BA-led working multi-warehouse WMS prototype that converts fragmented warehouse work into controlled workflows, visible inventory status, serial-number traceability, exception-driven handling and ERP-facing integration boundaries.</p>
-      <p className="mt-6 inline-flex rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1.5 text-xs font-bold text-amber-100">Working Prototype · Internal Preview · Not Production Deployment</p>
-      <div className="mt-8 flex flex-wrap gap-3"><ExternalLink href={livePrototype} primary>View Live Prototype</ExternalLink><ExternalLink href={githubRepository}>View GitHub Repository</ExternalLink><a href="#evidence" className="inline-flex min-h-11 items-center px-2 py-3 text-sm font-bold text-teal-200 hover:text-white">View original Excel / BA evidence ↓</a></div>
+      <p className="mt-6 inline-flex rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1.5 text-xs font-bold text-amber-100">Working Prototype · Demonstration Evidence · Not Production Deployment</p>
+      <div className="mt-8 flex flex-wrap gap-3"><ExternalLink href={githubRepository} primary>View GitHub &amp; Prototype Documentation</ExternalLink><a href="#prototype" className="button-secondary border-white/30 bg-transparent text-white hover:border-white hover:text-white">View prototype evidence ↓</a><a href="#evidence" className="inline-flex min-h-11 items-center px-2 py-3 text-sm font-bold text-teal-200 hover:text-white">View original Excel / BA evidence ↓</a></div>
       <p className="mt-8 max-w-3xl border-l-2 border-teal-400 pl-4 text-sm leading-6 text-slate-300">I analysed fragmented warehouse and aftersales workflows, designed the target operating model and business rules, and translated them into a working multi-warehouse WMS prototype for stakeholder and IT validation.</p>
+      <dl className="mt-10 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-6">{[
+        ["Problem", "Fragmented execution and status chasing"],
+        ["Analysis", "AS-IS workflows and control gaps"],
+        ["Target state", "Simplified task and status flows"],
+        ["Controls", "Inventory, SN and exception rules"],
+        ["Prototype", "Working browser-based WMS"],
+        ["Business value", "Visible work and auditable movement"],
+      ].map(([label, value]) => <div key={label} className="border-b border-white/15 py-4 sm:px-4 sm:odd:border-r lg:border-b-0 lg:border-r lg:first:pl-0 lg:last:border-r-0"><dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-teal-300">{label}</dt><dd className="mt-2 text-xs leading-5 text-slate-300">{value}</dd></div>)}</dl>
     </div></section>
 
     <nav aria-label="Case study sections" className="sticky top-[65px] z-30 border-y border-slate-200 bg-white/95 backdrop-blur"><div className="container-shell flex gap-6 overflow-x-auto py-3 text-xs font-bold text-slate-600 [scrollbar-width:none] [&_a]:shrink-0 [&_a]:border-b-2 [&_a]:border-transparent [&_a]:pb-1 [&_a:hover]:border-teal-600 [&_a:hover]:text-ink">{navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</div></nav>
@@ -139,7 +146,7 @@ export default function ExcelWarehouseControlPage() {
 
     <section id="prototype" className="section-space scroll-mt-28 bg-slate-50"><div className="container-shell">
       <SectionHeading eyebrow="Working prototype evidence" title="The target state can be explored, not only read." text="Selected screens show how the BA requirements appear as operational queues, controlled preparation, batch validation, inventory states and visible exceptions." />
-      <div className="mt-8 flex flex-wrap gap-3"><a href={livePrototype} target="_blank" rel="noopener noreferrer" className="button-primary">Open working prototype<ArrowTopRightOnSquareIcon className="ml-2 h-4 w-4" /></a><a href={githubRepository} target="_blank" rel="noopener noreferrer" className="button-secondary">Inspect source and documentation<ArrowTopRightOnSquareIcon className="ml-2 h-4 w-4" /></a></div>
+      <div className="mt-8 flex flex-wrap gap-3"><a href={githubRepository} target="_blank" rel="noopener noreferrer" className="button-primary">Inspect source and prototype documentation<ArrowTopRightOnSquareIcon className="ml-2 h-4 w-4" /></a></div>
       <div className="mt-12"><PrototypeGallery images={prototypeScreenshots} /></div>
     </div></section>
 
@@ -148,13 +155,13 @@ export default function ExcelWarehouseControlPage() {
       <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">{dataModelEntities.map((group) => <article key={group.group} className="rounded-xl border border-slate-200 bg-white p-5"><p className="snapshot-label text-teal-700">{group.group}</p><ul className="mt-4 space-y-2">{group.items.map((item) => <li key={item} className="font-mono text-xs font-semibold text-slate-700">{item}</li>)}</ul></article>)}</div>
       <div className="mt-12 grid gap-8 lg:grid-cols-2"><article className="border-t-2 border-blue-500 pt-5"><h3 className="font-bold text-blue-950">ERP owns</h3><ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600"><li>Official financial inventory documents</li><li>Commercial order references</li><li>Formal posting and accounting records</li></ul></article><article className="border-t-2 border-teal-600 pt-5"><h3 className="font-bold text-teal-950">WMS owns</h3><ul className="mt-4 grid gap-3 text-sm leading-6 text-slate-600 sm:grid-cols-2"><li>Physical location</li><li>Operational execution</li><li>SN assignment</li><li>Preparation reservations</li><li>Dispatch confirmation</li><li>Transfers and repair receiving</li><li>Operational ledger</li><li>Audit evidence</li></ul></article></div>
       <div className="mt-12 overflow-x-auto rounded-xl border border-slate-200"><table className="min-w-[760px] w-full text-left text-sm"><thead className="bg-ink text-white"><tr><th className="px-5 py-4">Business event</th><th className="px-5 py-4">Inventory rule</th></tr></thead><tbody className="divide-y divide-slate-100">{inventoryRules.map(([event, rule]) => <tr key={event}><td className="px-5 py-4 font-mono text-xs font-bold text-teal-800">{event}</td><td className="px-5 py-4 leading-6 text-slate-600">{rule}</td></tr>)}</tbody></table></div>
-      <p className="mt-5 rounded-xl bg-teal-50 p-5 text-sm font-semibold leading-6 text-teal-950">Preparation confirms selected stock and SN assignment, preserves Physical quantity and creates a Frozen reservation. Confirm Dispatch reduces both Physical and Frozen quantity.</p>
+      <p className="mt-5 rounded-xl bg-teal-50 p-5 text-sm font-semibold leading-6 text-teal-950">Prepared does not change Physical Stock. It increases Frozen Stock and reduces Available Stock. Confirm Dispatch then reduces Physical Stock and releases the matching Frozen quantity.</p>
     </div></section>
 
     <section id="exceptions" className="section-space scroll-mt-28 bg-ink text-white"><div className="container-shell">
       <p className="eyebrow text-teal-300">ERP integration and workflow transparency</p><h2 className="mt-3 max-w-4xl font-[var(--font-manrope)] text-3xl font-bold tracking-tight sm:text-4xl">Shared status replaces routine chasing; exceptions receive ownership.</h2><p className="mt-4 max-w-3xl leading-7 text-slate-300">Warehouse, Logistics, Sales, Customer Service, Aftersales and Management can read the same stages: To Prepare, Awaiting Pickup, Outbound, ERP Sync Pending, ERP Issue, Faulty Unit Received, Repair Queue and Transfer In Transit.</p>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{["Users view the same workflow status", "Key events can trigger optional notifications", "Exceptions are routed to an owner", "ERP failures remain in a visible queue"].map((item) => <div key={item} className="border-t border-teal-400/60 py-4 text-sm font-semibold text-slate-200">{item}</div>)}</div>
-      <div className="mt-12 overflow-x-auto rounded-xl border border-white/15"><table className="min-w-[1100px] w-full text-left text-xs"><thead className="bg-white/10"><tr><th className="px-4 py-4">Exception</th><th className="px-4 py-4">Trigger</th><th className="px-4 py-4">Owner</th><th className="px-4 py-4">Required action</th><th className="px-4 py-4">Closure evidence</th></tr></thead><tbody className="divide-y divide-white/10">{exceptionRules.map((rule) => <tr key={rule.exception}><td className="px-4 py-4 font-bold text-teal-200">{rule.exception}</td><td className="px-4 py-4 leading-5 text-slate-300">{rule.trigger}</td><td className="px-4 py-4 leading-5 text-white">{rule.owner}</td><td className="px-4 py-4 leading-5 text-slate-300">{rule.action}</td><td className="px-4 py-4 leading-5 text-slate-300">{rule.evidence}</td></tr>)}</tbody></table></div>
+      <div className="mt-12 overflow-x-auto rounded-xl border border-white/15"><table className="min-w-[1480px] w-full text-left text-xs"><thead className="bg-white/10"><tr><th className="px-4 py-4">Exception</th><th className="px-4 py-4">Trigger</th><th className="px-4 py-4">Owner</th><th className="px-4 py-4">Required action</th><th className="px-4 py-4">Target response</th><th className="px-4 py-4">Escalation condition</th><th className="px-4 py-4">Closure evidence</th></tr></thead><tbody className="divide-y divide-white/10">{exceptionRules.map((rule) => <tr key={rule.exception}><td className="px-4 py-4 font-bold text-teal-200">{rule.exception}</td><td className="px-4 py-4 leading-5 text-slate-300">{rule.trigger}</td><td className="px-4 py-4 leading-5 text-white">{rule.owner}</td><td className="px-4 py-4 leading-5 text-slate-300">{rule.action}</td><td className="px-4 py-4 leading-5 text-slate-300">{rule.targetResponse}</td><td className="px-4 py-4 leading-5 text-slate-300">{rule.escalation}</td><td className="px-4 py-4 leading-5 text-slate-300">{rule.evidence}</td></tr>)}</tbody></table></div>
       <p className="mt-6 text-sm font-bold text-teal-200">Normal data should flow automatically. Human attention should be reserved for exceptions.</p>
     </div></section>
 
